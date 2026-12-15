@@ -695,3 +695,41 @@
   .hdr__row .w-cake { padding: 0 22px; }
   .hdr .hdr__row .w-cart { margin-right: 22px; }
 }
+/* 15.12: корзина со счётчиком не прижимается к «Заказать торт» — ровный отступ, пункты меню чуть плотнее */
+@media (min-width: 1200px) {
+  .hdr .hdr__row .w-smuzi, .hdr .hdr__row .w-events, .hdr .hdr__row .w-delivery { margin-right: clamp(16px, 1.7vw, 26px); }
+  .hdr .hdr__row .w-contacts { margin-right: 20px; }
+  .hdr .hdr__row .w-cart { flex-basis: auto; margin-right: 30px; }
+}
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .hdr .hdr__row .w-smuzi, .hdr .hdr__row .w-events, .hdr .hdr__row .w-delivery { margin-right: 18px; }
+  .hdr .hdr__row .w-contacts { margin-right: 16px; }
+  .hdr .hdr__row .w-cart { margin-right: 24px; }
+}
+/* единый шаг между пунктами строки меню (вместо отступов у каждого пункта) */
+@media (min-width: 1200px) {
+  .hdr .hdr__row { column-gap: clamp(14px, 1.55vw, 26px); }
+  .hdr .hdr__in .hdr__row > * { flex-basis: auto; margin-right: 0; margin-left: 0; }
+  .hdr .hdr__catalog span { margin-right: 8px; }
+  .hdr .hdr__catalog .hdr__chev { margin-right: 0; margin-left: 0; }
+  .hdr .hdr__in .hdr__row .w-search { margin-left: auto; }
+  .hdr .hdr__in .hdr__row .w-cake { margin-left: 8px; }
+}
+@media (min-width: 1440px) {
+  .hdr .hdr__row { left: 340px; column-gap: 22px; }
+}
+@media (min-width: 1366px) and (max-width: 1439px) {
+  .hdr .hdr__row { left: 312px; column-gap: 18px; }
+}
+@media (min-width: 1200px) and (max-width: 1365px) {
+  .hdr .hdr__row { column-gap: 15px; }
+  .hdr .hdr__in .hdr__row a, .hdr .hdr__in .hdr__row button { font-size: 15px; }
+}
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .hdr .hdr__row { column-gap: 13px; }
+}
+@media (min-width: 1200px) {
+  .hdr .hdr__in .hdr__row .w-call { width: auto; padding: 0 4px; }
+}
+@media (min-width: 1440px) { .hdr .hdr__row { column-gap: 21px; } }
+@media (min-width: 1366px) and (max-width: 1439px) { .hdr .hdr__row { column-gap: 17px; } }
