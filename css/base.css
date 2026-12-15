@@ -8,7 +8,7 @@ body {
   margin: 0;
   font-family: var(--zc-font);
   font-weight: 400;
-  font-size: 17px;
+  font-size: 18px;
   line-height: normal;
   color: var(--zc-ink);
   background: var(--zc-paper);
@@ -54,14 +54,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:not(.field):
 
 /* ---------- Типографика (Onest) ----------
    Имена = размер на desktop; на tablet/mobile страницы задают свои значения. */
-.t-label   { font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0; } /* КАПС-подписи */
-.t-crumbs  { font-size: 14px; line-height: 19px; }
-.t-small   { font-size: 15px; line-height: 20px; }
-.t-body-15 { font-size: 16px; line-height: 22px; }
-.t-body    { font-size: 17px; line-height: 23px; }
-.t-body-17 { font-size: 18px; line-height: 24px; }
-.t-lead    { font-size: 19px; line-height: 26px; }
-.t-lead-19 { font-size: 20px; line-height: 27px; }
+.t-label   { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0; } /* КАПС-подписи */
+.t-crumbs  { font-size: 16px; line-height: 24px; }
+.t-small   { font-size: 16px; line-height: 24px; }
+.t-body-15 { font-size: 16px; line-height: 24px; }
+.t-body    { font-size: 18px; line-height: 26px; }
+.t-body-17 { font-size: 18px; line-height: 26px; }
+.t-lead    { font-size: 20px; line-height: 28px; }
+.t-lead-19 { font-size: 20px; line-height: 28px; }
 .t-lead-21 { font-size: 21px; line-height: 29px; }
 .t-quote   { font-size: 29px; line-height: 40px; }
 .t-h4      { font-size: 24px; line-height: 33px; font-weight: 500; }

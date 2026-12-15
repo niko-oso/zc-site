@@ -54,5 +54,5 @@
   :root { --zc-gutter: 34px; --zc-header-h: 110px; }
 }
 @media (max-width: 639px) {
-  :root { --zc-gutter: 22px; --zc-header-h: 84px; }
+  :root { --zc-gutter: 22px; --zc-header-h: 88px; }
 }

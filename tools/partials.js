@@ -59,7 +59,7 @@
   /* разделы — по таблице заказчика «Шапка сайта» (12.2026) */
   var desserts = [['Пирожные', 'pirozhnye.html'], ['Бенто-торты', 'bento.html'], ['Торты на заказ', 'cake.html'], ['Конфеты и трюфели', 'konfety.html'], ['Наборы конфет', 'nabory.html'], ['Хлеб без дрожжей', 'hleb.html']];
   var drinks = [['Все смузи', 'smuzi.html']];
-  var other = [['Новости', 'events.html'], ['Как заказать', 'how-to-order.html'], ['О нас', 'about.html'], ['Акции', 'promo.html']];
+  var other = [['Новости', 'events.html'], ['Как заказать', 'how-to-order.html'], ['О нас', 'about.html'], ['Акции', 'promo.html'], ['Контакты', 'contacts.html']];
 
   var menu =
     '<div class="menu" id="zc-menu" role="dialog" aria-label="Каталог">' +
@@ -90,7 +90,7 @@
             '<a class="menu__tel" href="' + TEL + '">' + PHONE + '  ↗</a>' +
             '<p class="menu__hours">На связи 10:00–19:00</p>' +
             '<p class="menu__msg"><a href="' + TG + '"' + ext + '>Telegram ↗</a><a href="' + VK + '"' + ext + '>VK ↗</a></p>' +
-            '<p class="menu__addr">ТРК «Гранд Каньон»<br>пр. Энгельса, 154 · 1 этаж</p>' +
+            '<p class="menu__addr">ТРК «Гранд Каньон»<br>пр.&nbsp;Энгельса,&nbsp;154 · 1&nbsp;этаж</p>' +
             '<a class="menu__more" href="contacts.html">Все контакты  ↗</a>' +
           '</div>' +
         '</div>' +
@@ -136,7 +136,7 @@
             '<a href="' + TEL + '">' + PHONE + '</a>' +
             '<a href="mailto:zelenoetsarstvo@ya.ru">zelenoetsarstvo@ya.ru</a>' +
             '<p class="ftr__msg"><a href="' + TG + '"' + ext + '>Telegram ↗</a><a href="' + VK + '"' + ext + '>VK ↗</a></p>' +
-            '<p class="ftr__addr">Самовывоз: ТРК «Гранд Каньон»<span class="ftr__br"> · </span>пр. Энгельса, 154 · 1 этаж</p>' +
+            '<p class="ftr__addr">Самовывоз: ТРК «Гранд Каньон»<span class="ftr__br"> · </span>пр.&nbsp;Энгельса,&nbsp;154 · 1&nbsp;этаж</p>' +
             '<a href="https://eda.yandex.ru/r/zelenoe_carstvo"' + ext + '>Мы в Яндекс Еде  ↗</a>' +
             '<a class="ftr__more" href="contacts.html">Все контакты  ↗</a>' +
           '</div></div>' +
