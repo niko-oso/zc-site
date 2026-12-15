@@ -58,7 +58,7 @@
   }
   /* разделы — по таблице заказчика «Шапка сайта» (12.2026) */
   var desserts = [['Пирожные', 'pirozhnye.html'], ['Бенто-торты', 'bento.html'], ['Торты на заказ', 'cake.html'], ['Конфеты и трюфели', 'konfety.html'], ['Наборы конфет', 'nabory.html'], ['Хлеб без дрожжей', 'hleb.html']];
-  var drinks = [['Смузи', 'smuzi.html']];
+  var drinks = [['Все смузи', 'smuzi.html']];
   var other = [['Новости', 'events.html'], ['Как заказать', 'how-to-order.html'], ['О нас', 'about.html'], ['Акции', 'promo.html']];
 
   var menu =
@@ -77,7 +77,7 @@
         '<a class="menu__all only-m" href="catalog.html">Все товары  ↗</a>' +
         '<div class="menu__cols">' +
           '<div class="menu__col menu__col--desserts"><h3>ДЕСЕРТЫ</h3>' + links(desserts) + '</div>' +
-          '<div class="menu__col menu__col--drinks"><h3>НАПИТКИ</h3>' + links(drinks) +
+          '<div class="menu__col menu__col--drinks"><h3>СМУЗИ</h3>' + links(drinks) +
             '<div class="menu__sub"><h3>ПОКУПАТЕЛЯМ</h3>' + links(other) + '</div>' +
           '</div>' +
           '<div class="menu__col menu__col--other"><h3>ПОКУПАТЕЛЯМ</h3>' + links(other) + '</div>' +

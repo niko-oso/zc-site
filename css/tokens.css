@@ -47,12 +47,12 @@
   --zc-btn-radius: 225px;
 
   /* ---------- Шапка ---------- */
-  --zc-header-h: 140px;   /* desktop 140 / tablet 100 / mobile 76 */
+  --zc-header-h: 152px;   /* desktop 152 / tablet 110 / mobile 84 (логотип увеличен 12.2026) */
 }
 
 @media (max-width: 1199px) {
-  :root { --zc-gutter: 34px; --zc-header-h: 100px; }
+  :root { --zc-gutter: 34px; --zc-header-h: 110px; }
 }
 @media (max-width: 639px) {
-  :root { --zc-gutter: 22px; --zc-header-h: 76px; }
+  :root { --zc-gutter: 22px; --zc-header-h: 84px; }
 }
