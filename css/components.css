@@ -643,7 +643,7 @@
   .hdr__logo { top: 47px; width: 226px; }
   .hdr__row  { left: 350px; top: 90px; }
   .hdr__row .w-cake { height: 46px; padding: 0 28px; margin-top: -14px; font-size: 16px; font-weight: 500;
-    box-shadow: 0 6px 18px rgba(39, 30, 27, .22), inset 0 0 0 1px rgba(255, 250, 244, .25); }
+    box-shadow: 0 6px 18px rgba(39, 30, 27, .22); }
   .hdr__row .w-cake:hover { filter: brightness(1.12); }
 }
 @media (min-width: 1200px) and (max-width: 1365px) {
