@@ -124,7 +124,7 @@
 @media (max-width: 639px) {
   .row-link { grid-template-columns: 1fr auto; column-gap: 20px; padding: 20px 0 22px; }
   .row-link__title { font-size: 17px; line-height: 23px; }
-  .row-link__meta { grid-column: 1; grid-row: 2; margin-top: 6px; }
+  .row-link__meta { grid-column: 1; grid-row: 2; margin-top: 6px; white-space: normal; }
   .row-link__arr { grid-column: 2; grid-row: 1; }
 }
 

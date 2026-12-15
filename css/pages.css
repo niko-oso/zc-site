@@ -804,3 +804,98 @@
 @media (min-width: 1200px) { .prod__related { padding-bottom: 120px; } }
 @media (min-width: 640px) and (max-width: 1199px) { .prod__related { padding-bottom: 96px; } }
 @media (max-width: 639px) { .prod__related { padding-bottom: 72px; } }
+
+/* ==========================================================================
+   Каталог из js/products.js (15.12): генерируемые разделы и карточки товаров
+   ========================================================================== */
+/* Заголовки-текст с шириной, измеренной генератором (--bw/--tw в style) */
+@media (min-width: 640px) and (max-width: 1199px) { .listing__head .ttl--gen { --s: .74; } }
+@media (max-width: 639px) { .listing__head .ttl--gen { top: 248px; --s: .43; } }
+.ttl--2 .ttl__t { white-space: nowrap; }
+
+/* Вкладки разделов: одна строка, на узких экранах — прокрутка вбок */
+.toolbar__tabs--x { display: flex; gap: 8px 36px; height: auto !important; white-space: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.toolbar__tabs--x::-webkit-scrollbar { display: none; }
+.toolbar__tabs--x a { flex: none; padding-bottom: 6px; color: var(--zc-muted); border-bottom: 1px solid transparent; }
+.toolbar__tabs--x a[aria-current="page"] { color: var(--zc-ink); border-bottom-color: currentColor; }
+.toolbar__tabs--x a:hover { color: var(--zc-ink); }
+@media (min-width: 640px) and (max-width: 1199px) { .toolbar__tabs--x { gap: 8px 28px; margin-right: calc(-1 * var(--zc-gutter)); padding-right: var(--zc-gutter); } .toolbar__tabs--x + .toolbar__row { margin-top: 20px; } }
+@media (max-width: 639px) { .toolbar__tabs--x { gap: 8px 22px; margin-right: calc(-1 * var(--zc-gutter)); padding-right: var(--zc-gutter); } .toolbar__tabs--x + .toolbar__row { margin-top: 18px; } }
+
+/* Форматы: подпись любой длины, перенос рядов */
+.prod__formats { flex-wrap: wrap; }
+.prod__formats .format { white-space: normal; text-align: left; }
+@media (min-width: 1200px) {
+  .prod__formats { gap: 14px 16px; }
+  .prod__formats .format { width: auto; min-width: 144px; }
+  .prod__formats--many + .prod__price { margin-top: 120px; }
+}
+@media (max-width: 639px) { .prod__formats .format { height: auto; min-height: 72px; } }
+.prod__price--none { font-size: 22px; line-height: 30px; }
+@media (min-width: 640px) and (max-width: 1199px) { .prod__price--none { display: block !important; margin-top: 12px; } }
+@media (max-width: 639px) { .prod__price--none { display: block !important; margin-top: 12px; } }
+.prod__note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.prod__main--empty img { opacity: .55; }
+.prod__soon { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; font-size: 15px; line-height: 21px; color: var(--zc-paper); }
+
+/* Описание и состав в раскрытых блоках */
+.prod__acc .acc__text + .acc__text { padding-top: 10px; }
+.prod__acc .acc__body ul { margin: 6px 0; padding-left: 0; list-style: none; }
+.prod__acc .acc__body li { position: relative; padding-left: 18px; }
+.prod__acc .acc__body li::before { content: "—"; position: absolute; left: 0; color: var(--zc-olive); }
+.prod__acc .acc__body a, .acc__fine a { color: var(--zc-olive); text-decoration: underline; text-underline-offset: 3px; }
+.kbju--2 th:first-child, .kbju--2 td:first-child { width: 34%; }
+.kbju--2 th:nth-child(2), .kbju--2 td:nth-child(2) { width: 33%; }
+.kbju--3 th:first-child, .kbju--3 td:first-child { width: 28%; }
+.kbju--3 th:nth-child(2), .kbju--3 td:nth-child(2) { width: 24%; }
+.kbju th { vertical-align: bottom; }
+
+/* Карта сайта */
+.smap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 48px; margin-top: 56px; color: var(--zc-paper); }
+.smap h2 { font-size: 12px; line-height: 17px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--zc-muted-2, rgba(255,250,244,.7)); }
+.smap ul { list-style: none; margin: 0; padding: 0; }
+.smap > section > ul { margin-top: 16px; display: grid; gap: 10px; font-size: 16px; line-height: 22px; }
+.smap ul ul { margin: 8px 0 4px; padding-left: 14px; border-left: 1px solid var(--zc-line); display: grid; gap: 6px; font-size: 14px; line-height: 19px; }
+.smap a:hover { opacity: .7; }
+@media (min-width: 1200px) { .smap > section:first-child { grid-row: span 3; } .smap { grid-template-columns: 2fr 1fr 1fr; } }
+@media (min-width: 640px) and (max-width: 1199px) { .smap { grid-template-columns: 1fr 1fr; } .smap > section:first-child { grid-row: span 3; } }
+@media (max-width: 639px) { .smap { grid-template-columns: 1fr; margin-top: 40px; } }
+
+/* Шапка: верхние ссылки, «Смузи»; меню: кнопка торта; подвал: оплата */
+.hdr__links { display: flex; gap: 28px; }
+@media (min-width: 1200px) { .hdr__row .w-smuzi, .hdr__row .w-events, .hdr__row .w-delivery { flex-basis: auto; margin-right: clamp(18px, 2.2vw, 32px); } .hdr__row .w-catalog { margin-right: clamp(10px, 1.4vw, 15px); } }
+.menu__cake { display: flex; justify-content: center; align-items: center; margin-top: 22px; width: 100%; height: 52px; }
+.ftr__pay { font-size: 10px; line-height: 14px; color: var(--zc-muted-3); margin-top: 8px; }
+.ftr__docs a:nth-child(n+5) { width: auto; }
+@media (min-width: 640px) { .ftr__docs { column-gap: 22px; } .ftr__docs a { width: auto !important; } }
+
+/* Контакты: точки продаж (15.12) */
+.cnt__where { border-top: 1px solid var(--zc-line-2); padding-top: 19px; }
+.cnt__places { margin-top: 14px; }
+.cnt__places li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px; padding: 13px 0; border-top: 1px solid var(--zc-line-2); font-size: 15px; line-height: 22px; }
+.cnt__places li:first-child { border-top: 0; }
+.cnt__place-n { font-weight: 500; }
+.cnt__place-d { color: var(--zc-muted-3); }
+.cnt__place-d a { color: var(--zc-olive); transition: opacity .2s; }
+.cnt__place-d a:hover { opacity: .7; }
+@media (min-width: 1200px) { .cnt__where { margin-top: 64px; } .cnt__where + .cnt__req { margin-top: 48px; } }
+@media (min-width: 640px) and (max-width: 1199px) { .cnt__where { margin-top: 48px; } .cnt__where + .cnt__req { margin-top: 36px; } }
+@media (max-width: 639px) {
+  .cnt__where { margin-top: 40px; } .cnt__where + .cnt__req { margin-top: 32px; }
+  .cnt__places li { grid-template-columns: 1fr; gap: 2px; font-size: 14px; line-height: 20px; }
+}
+
+/* Подвал (15.12): колонки выросли — юридическая строка идёт потоком, а не по абсолютной координате */
+.ftr__in { height: auto; }
+.ftr__legal { position: static !important; }
+@media (min-width: 1200px) { .ftr__in { padding-bottom: 40px; } .ftr__legal { margin-top: 44px; } }
+@media (min-width: 640px) and (max-width: 1199px) { .ftr__in { padding-bottom: 34px; } .ftr__legal { margin-top: 36px; } }
+@media (max-width: 639px) {
+  .ftr__in { padding-bottom: 28px; }
+  .ftr__col { height: auto; margin-bottom: 30px; }
+  .ftr__col:last-child { margin-bottom: 0; }
+  .ftr__legal { margin-top: 28px; }
+  .ftr__docs { column-gap: 14px; }
+  .ftr__docs a { width: auto !important; }
+}
+.ttl--gen { height: auto; }

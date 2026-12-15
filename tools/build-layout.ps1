@@ -4,6 +4,8 @@
 # На странице блок либо плейсхолдер <div data-zc="header"></div>, либо уже собранный
 # участок между <!-- zc:header --> и <!-- /zc:header --> — он заменяется целиком.
 
+# вывод Chrome — UTF-8 (иначе кириллица читается в кодировке консоли)
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $root = Split-Path -Parent $PSScriptRoot
 $chrome = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 $gen = 'file:///' + ($root -replace '\\', '/') + '/tools/build-layout.html?t=' + (Get-Date -Format 'HHmmss')

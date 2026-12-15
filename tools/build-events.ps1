@@ -3,6 +3,8 @@
 # Пишет event-<id>.html для каждого материала и подставляет статичные карточки в events.html.
 param([string]$Version = (Get-Date -Format 'MMddHHmm'))
 
+# вывод Chrome — UTF-8 (иначе кириллица читается в кодировке консоли)
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $root = Split-Path -Parent $PSScriptRoot
 $chrome = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 $gen = 'file:///' + ($root -replace '\\', '/') + '/tools/build-events.html?v=' + $Version

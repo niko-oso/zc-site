@@ -46,7 +46,7 @@
      Данные товара — из кнопки «Добавить к выбору» (data-name/-type/-img/-href) и выбранного формата. */
   document.querySelectorAll('[data-fav-toggle]').forEach(function (btn) {
     if (!window.ZC || !ZC.fav) return;
-    var src = document.querySelector('[data-add-to-cart]');
+    var src = document.querySelector('[data-add-to-cart], [data-prod]');
     if (!src) return;
     var id = src.dataset.name;
     var paint = function () {
@@ -76,8 +76,8 @@
           '<button class="fav-card__del" type="button" data-fav-del aria-label="Убрать «' + fesc(i.name) + '» из избранного" title="Убрать из избранного"></button>' +
           '<p class="pcard__type">' + fesc(i.type) + '</p>' +
           '<h3 class="pcard__name"><a href="' + fesc(i.href) + '">' + fesc(i.name) + '</a></h3>' +
-          '<p class="pcard__price">' + (i.fmt ? fesc(i.fmt) + '  /  ' : '') + rub(i.price || 0) + '</p>' +
-          '<button class="fav-card__cart" type="button" data-fav-cart>В корзину  +</button>' +
+          '<p class="pcard__price">' + (i.price ? (i.fmt ? fesc(i.fmt) + '  /  ' : '') + rub(i.price) : 'Цена уточняется') + '</p>' +
+          (i.price ? '<button class="fav-card__cart" type="button" data-fav-cart>В корзину  +</button>' : '<a class="fav-card__cart" href="' + fesc(i.href) + '">Подробнее  ↗</a>') +
         '</article>';
       }).join('');
       document.body.classList.toggle('fav-empty', !n);
@@ -102,13 +102,11 @@
   }
 
   /* ---------- Корзина и оформление заказа ----------
-     Условия получения — в CO; уточнить у заказчика (срок заказа, стоимость доставки до 2 000 ₽). */
+     Условия получения — в CO: доставка по СПб в любой день по тарифу района («Яндекс.Доставка»), самовывоз бесплатно. */
   var CO = {
-    freeFrom: 2000,         /* курьер бесплатно от суммы */
-    courierDays: [2, 5],    /* вт, пт */
     leadDays: 1,            /* ближайший день получения: завтра */
     pickupDays: 7,          /* сколько дней самовывоза предлагать */
-    courierCount: 4         /* сколько ближайших дат курьера предлагать */
+    courierCount: 7         /* сколько ближайших дат доставки предлагать */
   };
   var cartList = document.querySelector('[data-cart-list]');
   if (cartList && window.ZC && ZC.cart) {
@@ -122,14 +120,14 @@
     var receive = function () { var r = form && form.querySelector('input[name="receive"]:checked'); return r ? r.value : 'pickup'; };
     var goods = function () { return ZC.cart.get().reduce(function (s, i) { return s + (+i.price || 0) * (+i.qty || 1); }, 0); };
 
-    /* Промокоды: код → скидка в % от суммы товаров. Порог бесплатной доставки считается после скидки.
+    /* Промокоды: код → скидка в % от суммы товаров.
        TODO: сроки и условия («на первый заказ») проверяет менеджер; актуальные коды — у заказчика. */
     var PROMO = { 'ПРИВЕТ10': { pct: 10, note: '10% на первый заказ' } };
     var PROMO_KEY = 'zc-promo';
     var promoCode = function () { try { var c = localStorage.getItem(PROMO_KEY); return PROMO[c] ? c : ''; } catch (e) { return ''; } };
     var amounts = function () {
       var g = goods(), code = promoCode(), disc = code ? Math.round(g * PROMO[code].pct / 100) : 0, net = g - disc;
-      return { g: g, code: code, disc: disc, net: net, free: net >= CO.freeFrom };
+      return { g: g, code: code, disc: disc, net: net };
     };
 
     var renderSum = function () {
@@ -140,12 +138,9 @@
       $('[data-sum-disc-row]').hidden = !a.disc;
       $('[data-sum-disc-label]').textContent = a.code ? 'Промокод ' + a.code : 'Скидка';
       $('[data-sum-disc]').textContent = '−' + rub(a.disc);
-      $('[data-sum-receive]').textContent = !courier ? 'Самовывоз · бесплатно' : a.free ? 'Курьер · бесплатно' : 'Курьер · рассчитает менеджер';
-      var left = CO.freeFrom - a.net;
-      $('[data-free-text]').textContent = left > 0 ? 'До бесплатной доставки курьером — ' + rub(left) : 'Доставка курьером — бесплатно  ✓';
-      $('[data-free-bar]').style.width = Math.min(100, a.net / CO.freeFrom * 100) + '%';
-      $('[data-free]').classList.toggle('is-done', left <= 0);
-      $('[data-cart-total]').textContent = rub(a.net) + (courier && !a.free ? ' + доставка' : '');
+      $('[data-sum-receive]').textContent = courier ? 'Доставка · по тарифу района' : 'Самовывоз · бесплатно';
+      $('[data-free]').hidden = !courier;
+      $('[data-cart-total]').textContent = rub(a.net) + (courier ? ' + доставка' : '');
     };
 
     /* --- поле промокода --- */
@@ -212,7 +207,7 @@
       var days = function (courier) {
         var out = [], d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + CO.leadDays);
         while (out.length < (courier ? CO.courierCount : CO.pickupDays)) {
-          if (!courier || CO.courierDays.indexOf(d.getDay()) !== -1) out.push(new Date(d));
+          out.push(new Date(d));
           d.setDate(d.getDate() + 1);
         }
         return out;
@@ -227,8 +222,9 @@
           return '<label class="chip"><input type="radio" name="day" value="' + v + '"' + (v === prev ? ' checked' : '') + '>' + lbl + '</label>';
         }).join('');
         $('[data-days-label]').textContent = courier ? 'День доставки' : 'День самовывоза';
-        $('[data-days-hint]').textContent = courier ? 'Доставляем по вторникам и пятницам. Интервал согласует менеджер.' : 'Время выдачи с 10:00 до 19:00 — уточнит менеджер.';
+        $('[data-days-hint]').textContent = courier ? 'Доставляем в любой день недели. Дату и интервал подтвердит менеджер.' : 'Время выдачи с 10:00 до 19:00 — уточнит менеджер.';
         $('[data-address]').hidden = !courier;
+        $('[data-interval]').hidden = !courier;
         $('[data-days-field]').classList.remove('is-error');
       };
       var clearErr = function (e) { var f = e.target.closest('.field, .check'); if (f) f.classList.remove('is-error'); };
@@ -258,17 +254,18 @@
           return;
         }
         err.hidden = true;
-        var am = amounts(), free = am.free, now = new Date();
+        var am = amounts(), now = new Date();
         var pad = function (n, l) { n = String(n); while (n.length < l) n = '0' + n; return n; };
         var id = 'ЗЦ-' + pad(now.getDate(), 2) + pad(now.getMonth() + 1, 2) + '-' + pad(now.getHours(), 2) + pad(now.getMinutes(), 2) + Math.floor(Math.random() * 10);
         var lines = items.map(function (i) { return i.name + ', ' + i.fmt + ' × ' + i.qty + ' — ' + rub(i.price * i.qty); });
         var addr = courier ? form.elements.address.value.trim() : '';
-        var recv = courier ? 'Курьер, ' + day.value + (free ? ' (бесплатно)' : ' (доставка — рассчитать)') : 'Самовывоз, ТРК «Гранд Каньон», ' + day.value;
+        var iv = courier ? form.elements.interval.value.trim() : '';
+        var recv = courier ? 'Доставка по СПб, ' + day.value + (iv ? ', ' + iv : '') + ' (тариф района — подтвердить)' : 'Самовывоз, ТРК «Гранд Каньон», ' + day.value;
         var channel = form.querySelector('input[name="channel"]:checked').value;
         var data = {
           order_id: id, items: lines.join('\n'),
           promo: am.code ? am.code + ' (−' + rub(am.disc) + ')' : '',
-          total: rub(am.net) + (courier && !free ? ' + доставка' : ''),
+          total: rub(am.net) + (courier ? ' + доставка' : ''),
           receive: recv, address: addr, name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim(),
           channel: channel, comment: form.elements.comment.value.trim(), consent: 'да'
         };
@@ -351,10 +348,10 @@
   var grid = document.querySelector('.pgrid');
   var dds = [].slice.call(document.querySelectorAll('[data-dd]'));
   if (grid && dds.length) {
-    var TYPE = { 'Пирожное': 'Пирожные', 'Конфета': 'Конфеты', 'Корзиночка': 'Корзиночки', 'Набор': 'Наборы', 'Смузи': 'Напитки' };
+    var TYPE = { 'Пирожное': 'Пирожные', 'Эскимо': 'Пирожные', 'Мусс': 'Муссы', 'Корзиночка': 'Корзиночки', 'Бенто-торт': 'Бенто-торты', 'Конфета': 'Конфеты', 'Батончик': 'Конфеты', 'Трюфель': 'Трюфели', 'Марципан': 'Марципаны', 'Набор': 'Наборы', 'Хлеб': 'Хлеб', 'Смузи': 'Смузи' };
     var GROUPS = [
       { key: 'type', title: 'ТИП ДЕСЕРТА', opts: null },
-      { key: 'taste', title: 'ВКУС', opts: [['berry', 'Ягодные'], ['citrus', 'Цитрусовые и тропические'], ['choco', 'Шоколад и кофе'], ['caramel', 'Карамель и орехи'], ['fresh', 'Свежие']] },
+      { key: 'taste', title: 'ВКУС', opts: [['berry', 'Ягодные'], ['citrus', 'Цитрусовые и тропические'], ['choco', 'Шоколад и кофе'], ['caramel', 'Карамель'], ['nut', 'Ореховые'], ['fresh', 'Зелёные и свежие']] },
       { key: 'band', title: 'ЦЕНА', opts: [['low', 'До 250 ₽'], ['mid', '251–500 ₽'], ['high', 'От 500 ₽']] }
     ];
     var cards = [].slice.call(grid.querySelectorAll('.pcard'));
@@ -365,7 +362,7 @@
       c.dataset.idx = i;
       c.dataset.price = p;
       c.dataset.type = TYPE[t.trim()] || t.trim();
-      c.dataset.band = p <= 250 ? 'low' : p <= 500 ? 'mid' : 'high';
+      c.dataset.band = !p ? '' : p <= 250 ? 'low' : p <= 500 ? 'mid' : 'high';
       c.dataset.name = ((c.querySelector('.pcard__name') || {}).textContent || '').trim();
     });
 
@@ -431,7 +428,7 @@
     document.querySelectorAll('input[name="sort"]').forEach(function (r) {
       r.addEventListener('change', function () {
         var v = r.value, list = cards.slice();
-        if (v === 'price-asc') list.sort(function (a, b) { return a.dataset.price - b.dataset.price; });
+        if (v === 'price-asc') list.sort(function (a, b) { return (+a.dataset.price || 1e9) - (+b.dataset.price || 1e9); });
         else if (v === 'price-desc') list.sort(function (a, b) { return b.dataset.price - a.dataset.price; });
         else if (v === 'name') list.sort(function (a, b) { return a.dataset.name.localeCompare(b.dataset.name, 'ru'); });
         else list.sort(function (a, b) { return a.dataset.idx - b.dataset.idx; });

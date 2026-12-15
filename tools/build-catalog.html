@@ -1,0 +1,328 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Сборка каталога</title>
+<!--
+  Генератор статичных страниц каталога из js/products.js.
+  Запуск: tools/build-catalog.ps1 (открывает эту страницу в headless Chrome и записывает файлы).
+  Результат: страницы разделов (catalog.html, pirozhnye.html, …, smuzi.html),
+  product-<id>.html для каждого товара и карта сайта sitemap.html.
+  Ширина заголовков (--tw) меряется шрифтом Panama прямо здесь.
+-->
+<style>@font-face { font-family: "Panama"; src: url("../fonts/Panama-Regular.ttf") format("truetype"); }</style>
+<pre id="out"></pre>
+<script src="../js/products.js"></script>
+<script src="../js/events.js"></script>
+<script>
+var V = new URLSearchParams(location.search).get('v') || '1';
+var P = window.ZC_PRODUCTS, CATS = P.CATS;
+var TEL = 'tel:+79893573333', TEL_TXT = '+7 (989) 357-33-33', TG = 'https://t.me/zelenoetsarstvo';
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+var rub = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽'; };
+var num = function (n) { return String(n).replace('.', ','); };
+/* типограф: короткие слова и предлоги не висят в конце строки, тире не начинает строку */
+var SHORT = 'а|в|во|и|к|ко|о|об|обо|от|до|за|из|изо|на|не|ни|но|по|с|со|у|для|без|под|над|при|про|или|что|как|его|её|их|это|все|всё|при|через|между|перед|после';
+var typo = function (s) {
+  return String(s == null ? '' : s)
+    .replace(new RegExp('(^|[\\s>(«;\u00a0])(' + SHORT + ') ', 'gi'), '$1$2 ')
+    .replace(new RegExp('(^|[\\s>(«;\u00a0])(' + SHORT + ') ', 'gi'), '$1$2 ')
+    .replace(/ — /g, ' — ')
+    .replace(/(\d) (г|кг|шт|мл|ккал|дней|°C|₽)/g, '$1 $2');
+};
+/* Типограф по текстовым узлам всей разметки <main>: предлоги и союзы не висят в конце строки */
+var typoHtml = function (h) { return h.replace(/>([^<]+)</g, function (m, t) { return '>' + typo(t) + '<'; }); };
+var css = ['tokens', 'base', 'components', 'components-v2', 'pages', 'pages-v2'];
+
+/* ---------- ширина текста шрифтом Panama ---------- */
+var ctx = document.createElement('canvas').getContext('2d');
+var tw = function (text) { ctx.font = '100px Panama'; return ctx.measureText(text).width / 100; };
+var round = function (x) { return Math.ceil(x * 100) / 100; };
+/* заголовок-ttl: одна строка или две (если не помещается в maxW при кегле fs) */
+var ttl = function (tag, text, o) {
+  var lines = [text];
+  if (tw(text) * o.fs > o.maxW && text.indexOf(' ') > 0) {
+    var words = text.split(' '), best = null;
+    for (var i = 1; i < words.length; i++) {
+      var a = words.slice(0, i).join(' '), b = words.slice(i).join(' '), m = Math.max(tw(a), tw(b));
+      if (!best || m < best.m) best = { a: a, b: b, m: m };
+    }
+    lines = [best.a, best.b];
+  }
+  var w = Math.max.apply(null, lines.map(tw)) * 1.03 + .02;
+  var lh = lines.length > 1 ? o.lh2 : o.lh, bh = lines.length > 1 ? o.bh2 : o.bh;
+  var st = '--bw:' + Math.ceil(w * o.fs + 4) + ';--bh:' + bh + ';--fs:' + o.fs + ';--lh:' + lh + ';--tw:' + round(w);
+  return '<' + tag + ' class="ttl ttl--gen' + (lines.length > 1 ? ' ttl--2' : '') + '" style="' + st + '"><span class="ttl__t">' +
+    lines.map(esc).join('<br>') + '</span></' + tag + '>';
+};
+var H_LIST = { fs: 96, lh: 115.02, bh: 115.02, maxW: 1100 };
+var H_PROD = { fs: 76, lh: 62.3, bh: 87.21, lh2: 74, bh2: 172.9, maxW: 560 };
+
+/* ---------- общие части ---------- */
+var page = function (o) {
+  return '<!doctype html>\n<html lang="ru">\n<head>\n' +
+    '  <meta charset="utf-8">\n' +
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '  <title>' + esc(o.title) + '</title>\n' +
+    '  <meta name="description" content="' + esc(o.desc) + '">\n' +
+    '  <link rel="preload" href="fonts/Panama-Regular.ttf" as="font" type="font/ttf" crossorigin>\n' +
+    '  <link rel="preconnect" href="https://fonts.googleapis.com">\n' +
+    '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+    '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">\n' +
+    css.map(function (c) { return '  <link rel="stylesheet" href="css/' + c + '.css?v=' + V + '">\n'; }).join('') +
+    (o.ld ? '  <script type="application/ld+json">' + JSON.stringify(o.ld) + '<\/script>\n' : '') +
+    '</head>\n<body' + (o.body ? ' class="' + o.body + '"' : '') + '>\n' +
+    '  <!-- Страница собрана tools/build-catalog.html из js/products.js — правки вносить в js/products.js и пересобирать -->\n' +
+    '  <div data-zc="header"></div>\n  <div data-zc="menu"></div>\n\n' +
+    typoHtml(o.main) +
+    '\n  <div data-zc="footer"></div>\n' +
+    '  <script src="js/layout.js?v=' + V + '"><\/script>\n' +
+    '  <script src="js/main.js?v=' + V + '"><\/script>\n' +
+    '</body>\n</html>\n';
+};
+var crumbs = function (list) {
+  return '<nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a>' + list.map(function (c, i) {
+    return '  /  ' + (i === list.length - 1 ? '<span aria-current="page">' + esc(c[0]) + '</span>' : '<a href="' + c[1] + '">' + esc(c[0]) + '</a>');
+  }).join('') + '</nav>';
+};
+var crumbList = function (key) { return P.chain(key).map(function (k) { return [CATS[k].name, CATS[k].page]; }); };
+var ldCrumbs = function (list) {
+  var all = [['Главная', 'index.html']].concat(list);
+  return { '@type': 'BreadcrumbList', itemListElement: all.map(function (c, i) { return { '@type': 'ListItem', position: i + 1, name: c[0], item: c[1] }; }) };
+};
+var cardName = function (it) { return it.short || it.name; };
+var priceLine = function (it) {
+  if (!P.priced(it)) return 'Цена уточняется';
+  var f = it.formats[0];
+  return (it.unit || f[0]) + '  /  ' + (it.formats.length > 1 && it.unit ? '' : '') + rub(f[1]);
+};
+var cardImg = function (it, alt) {
+  return it.imgs && it.imgs.length
+    ? '<img src="' + P.img(it, true) + '" alt="' + esc(alt) + '" loading="lazy">'
+    : '<img class="crop-smuzi" src="assets/img/cat-smuzi.webp" alt="' + esc(alt) + ' — фото скоро" loading="lazy">';
+};
+var card = function (it) {
+  return '<a class="pcard" href="' + P.url(it) + '" data-taste="' + it.taste + '">\n' +
+    '          <div class="pcard__ph">' + cardImg(it, it.type + ' «' + cardName(it).replace(/[«»]/g, '') + '»') + '</div>\n' +
+    '          <p class="pcard__type">' + esc(it.type) + '</p>\n' +
+    '          <h3 class="pcard__name">' + typo(esc(cardName(it))) + '</h3>\n' +
+    '          <p class="pcard__price">' + priceLine(it) + '</p>\n' +
+    '        </a>';
+};
+
+/* ---------- страницы разделов ---------- */
+var TOOLBAR = [
+  '        <div class="toolbar__row">',
+  '          <div class="dd dd--filter" data-dd>',
+  '            <button class="toolbar__filter dd__btn" type="button" aria-expanded="false" aria-haspopup="dialog" data-dd-btn>Фильтры<span class="dd__count" data-flt-count hidden></span><span class="dd__chev" aria-hidden="true"></span></button>',
+  '            <div class="dd__panel dd__panel--filter" role="dialog" aria-label="Фильтры" hidden data-dd-panel>',
+  '              <div class="dd__head"><p>Фильтры</p><button type="button" data-dd-close aria-label="Закрыть">Закрыть  ×</button></div>',
+  '              <div class="dd__groups" data-flt-groups></div>',
+  '              <div class="dd__foot">',
+  '                <button class="dd__reset" type="button" data-flt-reset>Сбросить</button>',
+  '                <button class="btn btn--primary dd__apply" type="button" data-flt-apply>Показать</button>',
+  '              </div>',
+  '            </div>',
+  '          </div>',
+  '          <div class="dd dd--sort" data-dd>',
+  '            <button class="toolbar__sort dd__btn" type="button" aria-expanded="false" aria-haspopup="listbox" data-dd-btn><span class="hide-t" data-sort-label>По умолчанию</span><span class="only-t">Сортировка</span><span class="dd__chev" aria-hidden="true"></span></button>',
+  '            <div class="dd__panel dd__panel--sort" role="dialog" aria-label="Сортировка" hidden data-dd-panel>',
+  '              <div class="dd__head"><p>Сортировка</p><button type="button" data-dd-close aria-label="Закрыть">Закрыть  ×</button></div>',
+  '              <div class="dd__opts" role="radiogroup" aria-label="Порядок товаров">',
+  '                <label class="dd__opt"><input type="radio" name="sort" value="default" checked><span>По умолчанию</span></label>',
+  '                <label class="dd__opt"><input type="radio" name="sort" value="price-asc"><span>Сначала дешевле</span></label>',
+  '                <label class="dd__opt"><input type="radio" name="sort" value="price-desc"><span>Сначала дороже</span></label>',
+  '                <label class="dd__opt"><input type="radio" name="sort" value="name"><span>По названию, А–Я</span></label>',
+  '              </div>',
+  '            </div>',
+  '          </div>',
+  '        </div>',
+  '        <div class="dd__empty" data-flt-empty hidden>По выбранным фильтрам ничего не нашлось. <button type="button" data-flt-reset>Сбросить фильтры</button></div>'
+].join('\n');
+
+/* вкладки: для хаба — разделы десертов, для раздела с подразделами — подразделы */
+var TABS = {
+  deserty: [['Все десерты', 'deserty'], ['Пирожные', 'pirozhnye'], ['Бенто-торты', 'bento'], ['Конфеты и трюфели', 'konfety'], ['Наборы конфет', 'nabory'], ['Хлеб без дрожжей', 'hleb'], ['Торты на заказ', 'cake.html'], ['Смузи', 'smuzi']],
+  pirozhnye: [['Все пирожные', 'pirozhnye'], ['Муссы', 'mussy'], ['Корзиночки', 'korzinochki']],
+  konfety: [['Все конфеты', 'konfety'], ['Трюфели', 'tryufeli'], ['Марципаны', 'marcipany']]
+};
+var tabsFor = function (key) {
+  var set = TABS[key] ? key : CATS[key].parent && TABS[CATS[key].parent] ? CATS[key].parent : 'deserty';
+  if (key === 'smuzi') return '';
+  return '<nav class="toolbar__tabs toolbar__tabs--x" aria-label="Разделы">' + TABS[set].map(function (t) {
+    var href = /\.html$/.test(t[1]) ? t[1] : CATS[t[1]].page;
+    return '<a href="' + href + '"' + (t[1] === key ? ' aria-current="page"' : '') + '>' + esc(t[0]) + '</a>';
+  }).join('') + '</nav>';
+};
+var NOTE = {
+  smuzi: 'Смузи готовим на воде, соках и растительном молоке, без добавленного сахара. Состав и пищевая ценность — в карточке каждого напитка.',
+  hleb: 'Хлеб «Здоровяк» содержит глютен (ржаной солод) — в отличие от наших десертов.',
+  bento: 'Бенто-торты из каталога имеют заранее определённые вкус, состав и оформление. Для торта с индивидуальным дизайном воспользуйтесь разделом <a href="cake.html">«Торты на заказ»</a>.'
+};
+var listing = function (key) {
+  var c = CATS[key], list = P.items(key);
+  /* хаб «Десерты» = страница «Все товары» в меню: в конце — смузи */
+  if (key === 'deserty') list = list.concat(P.items('smuzi'));
+  var cl = crumbList(key);
+  var main =
+    '  <main class="listing listing--category listing--' + key + '">\n' +
+    '    <div class="cover' + (key === 'deserty' ? '' : ' cover--flip') + '">\n' +
+    '      <picture>\n' +
+    '        <source media="(max-width: 1199px)" srcset="assets/img/cover-mosaic-2.webp">\n' +
+    '        <img src="assets/img/cover-mosaic.webp" alt="Фирменная мозаика «Зелёного Царства»">\n' +
+    '      </picture>\n' +
+    '    </div>\n\n' +
+    '    <div class="wrap">\n' +
+    '      <div class="listing__head">\n' +
+    '        ' + crumbs(cl) + '\n' +
+    '        ' + ttl('h1', c.name, H_LIST) + '\n' +
+    '        <p class="listing__desc">' + typo(esc(c.lead)) + '</p>\n' +
+    '      </div>\n\n' +
+    '      <div class="toolbar">\n' +
+    (tabsFor(key) ? '        ' + tabsFor(key) + '\n' : '') +
+    TOOLBAR + '\n\n        <hr>\n      </div>\n\n' +
+    '      <div class="pgrid">\n        ' + list.map(card).join('\n        ') + '\n      </div>\n\n' +
+    '      <p class="listing__note">' + typo(NOTE[key] || 'Состав, аллергены, пищевая ценность и условия хранения — в карточке каждого товара.') + '</p>\n' +
+    '    </div>\n' +
+    '  </main>\n';
+  var ld = { '@context': 'https://schema.org', '@graph': [ldCrumbs(cl.map(function (x) { return x; })), {
+    '@type': 'ItemList', name: c.name, itemListElement: list.map(function (it, i) { return { '@type': 'ListItem', position: i + 1, url: P.url(it), name: it.name }; })
+  }] };
+  return page({ title: c.title, desc: c.desc, main: main, ld: ld });
+};
+
+/* ---------- карточка товара ---------- */
+var kbjuTable = function (it) {
+  if (!it.kbju) return '';
+  var cols = it.kbju;
+  var row = function (label, idx, unit) {
+    return '<tr><td>' + label + '</td>' + cols.map(function (c) { return '<td>' + num(c[idx]) + ' ' + unit + '</td>'; }).join('') + '</tr>';
+  };
+  return '<table class="kbju kbju--' + cols.length + '">\n' +
+    '            <thead><tr><th>Показатель</th>' + cols.map(function (c) { return '<th>' + esc(c[0]) + '</th>'; }).join('') + '</tr></thead>\n' +
+    '            <tbody>\n' +
+    '            ' + row('Энергия', 1, 'ккал') + '\n' +
+    '            ' + row('Белки', 2, 'г') + '\n' +
+    '            ' + row('Жиры', 3, 'г') + '\n' +
+    '            ' + row('Углеводы', 4, 'г') + '\n' +
+    '            </tbody>\n          </table>';
+};
+var acc = function (title, body) {
+  return '        <details class="acc" open>\n' +
+    '          <summary><h2 class="acc__h">' + title + '</h2> <span class="acc__sign" aria-hidden="true"></span></summary>\n' +
+    body + '\n        </details>';
+};
+var product = function (it) {
+  var c = CATS[it.cat], cl = crumbList(it.cat).concat([[it.name, P.url(it)]]);
+  var priced = P.priced(it), alt = it.type + ' «' + (it.short || it.name).replace(/[«»]/g, '') + '»';
+  var imgs = it.imgs && it.imgs.length ? it.imgs : null;
+  var gallery = imgs
+    ? '<div class="prod__main"><img src="img/' + imgs[0] + '.webp" alt="' + esc(alt) + '" data-gallery-main></div>\n' +
+      (imgs.length > 1 ? '          <div class="prod__thumbs">\n' + imgs.slice(0, 3).map(function (im, i) {
+        return '            <button class="prod__thumb" type="button"' + (i ? '' : ' aria-current="true"') + ' data-src="img/' + im + '.webp" aria-label="Фото ' + (i + 1) + '"><img src="img/' + im + '-600.webp" alt="' + esc(it.name) + ' — фото ' + (i + 1) + '" loading="lazy"></button>';
+      }).join('\n') + '\n          </div>' : '')
+    : '<div class="prod__main prod__main--empty"><img src="assets/img/cat-smuzi.webp" alt="' + esc(alt) + ' — фото скоро"><p class="prod__soon">Фото скоро появится</p></div>';
+  var fmts = priced
+    ? '        <p class="prod__label">' + (it.fmtLabel || 'ВЫБЕРИТЕ ФОРМАТ') + '</p>\n' +
+      '        <div class="prod__formats' + (it.formats.length > 3 ? ' prod__formats--many' : '') + '" role="radiogroup" aria-label="' + (it.fmtLabel ? 'Вкус' : 'Формат') + '">\n' +
+      it.formats.map(function (f, i) {
+        var t = esc(f[0]) + ' · ' + rub(f[1]);
+        return '          <label class="format"><input type="radio" name="format" value="' + esc(f[0]) + '" data-price="' + f[1] + '"' + (i ? '' : ' checked') + '><span class="format__on">✓  ' + t + '</span><span class="format__off">' + t + '</span></label>';
+      }).join('\n') + '\n        </div>\n' +
+      '        <p class="prod__price" data-price-out>' + rub(it.formats[0][1]) + '</p>\n'
+    : '        <p class="prod__label">ЦЕНА</p>\n        <p class="prod__price prod__price--none">Цена уточняется</p>\n';
+  var dataAttrs = ' data-name="' + esc(it.name) + '" data-type="' + esc(it.type) + '" data-img="' + P.img(it, true) + '" data-href="' + P.url(it) + '"';
+  var actions = priced
+    ? '          <a class="btn btn--primary" href="cart.html" data-add-to-cart' + dataAttrs + '>Добавить к выбору</a>\n'
+    : '          <a class="btn btn--primary" href="' + TEL + '" data-prod' + dataAttrs + '>Узнать цену и наличие</a>\n';
+  var info =
+    '      <div class="prod__info">\n' +
+    '        ' + ttl('h1', it.name, H_PROD) + '\n' +
+    '        <p class="prod__sub">' + typo(esc(it.lead)) + '</p>\n' +
+    '        <div class="prod__rule"></div>\n' + fmts +
+    '        <div class="prod__actions">\n' + actions +
+    '          <button class="prod__fav" type="button" data-fav-toggle aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"></button>\n' +
+    '        </div>\n' +
+    (priced ? '        <p class="prod__added" data-added hidden aria-live="polite"><span data-added-text>В корзине</span>  ·  <a href="cart.html">Перейти в корзину  ↗</a></p>\n' : '') +
+    '        <p class="prod__note">' + (priced ? 'Наличие и время получения подтвердит менеджер после заказа.' : 'Позвоните ' + TEL_TXT.replace(/ /g, ' ') + ' или <a href="' + TG + '" target="_blank" rel="noopener">напишите в\u00a0Telegram</a> — подскажем цену и наличие.') + '</p>\n' +
+    '      </div>\n';
+  var blocks = [];
+  if (it.desc) blocks.push(acc('Описание', it.desc.map(function (p) { return '          <div class="acc__body acc__text">' + typo(p) + '</div>'; }).join('\n') +
+    (it.note ? '\n          <p class="acc__allergen">' + typo(esc(it.note)) + '</p>' : '')));
+  var compBody = it.comp ? '          <p class="acc__body">' + typo(it.comp.charAt(0) === '<' ? it.comp : it.comp.charAt(0).toUpperCase() + it.comp.slice(1)) + '</p>' :
+    '          <p class="acc__body">' + (it.compNote ? typo(it.compNote) : P.PENDING) + '</p>';
+  if (it.comp && it.compNote) compBody += '\n          <p class="acc__fine">' + typo(it.compNote) + '</p>';
+  if (it.allergen) compBody += '\n          <p class="acc__allergen">Аллергены: ' + typo(esc(it.allergen)) + '</p>';
+  if (!it.desc && it.note) compBody += '\n          <p class="acc__allergen">' + typo(esc(it.note)) + '</p>';
+  blocks.push(acc('Состав и аллергены', compBody));
+  if (it.kbju) blocks.push(acc('Пищевая ценность', '          ' + kbjuTable(it) + (it.kbjuNote ? '\n          <p class="acc__fine">' + typo(esc(it.kbjuNote)) + '</p>' : '')));
+  else if (it.kbjuNote) blocks.push(acc('Пищевая ценность', '          <p class="acc__body">' + typo(esc(it.kbjuNote)) + '</p>'));
+  blocks.push(acc('Срок и условия хранения', '          <p class="acc__body">' + typo(it.store || 'Срок годности и температура хранения — уточняются.') + '</p>'));
+
+  /* похожие: тот же раздел (с подразделами родителя), без самого товара */
+  var pool = P.items(c.parent && c.parent !== 'deserty' ? c.parent : it.cat).filter(function (x) { return x.id !== it.id; });
+  var rel = pool.filter(function (x) { return x.cat === it.cat; }).concat(pool.filter(function (x) { return x.cat !== it.cat; })).slice(0, 4);
+  var relCat = CATS[c.parent && c.parent !== 'deserty' ? c.parent : it.cat];
+  var related = rel.length ?
+    '    <section class="prod__related" aria-labelledby="prod-rel">\n' +
+    '      <h2 class="prod__related-title" id="prod-rel">' + (it.cat === 'smuzi' ? 'Другие смузи' : 'Похожие товары') + '</h2>\n' +
+    '      <div class="pgrid">\n        ' + rel.map(card).join('\n        ') + '\n      </div>\n' +
+    '      <a class="link-arrow prod__related-all" href="' + relCat.page + '">Весь раздел «' + esc(relCat.name) + '»  ↗</a>\n' +
+    '    </section>\n' : '';
+
+  var main =
+    '  <main class="prod-page wrap">\n' +
+    '    ' + crumbs(cl) + '\n\n' +
+    '    <div class="prod">\n' +
+    '      <div class="prod__gallery">\n          ' + gallery + '\n      </div>\n\n' +
+    info + '\n' +
+    '      <div class="prod__acc">\n' + blocks.join('\n') + '\n      </div>\n' +
+    '    </div>\n\n' + related +
+    '  </main>\n';
+
+  var ldP = { '@type': 'Product', name: it.name, description: it.lead, category: c.name, brand: { '@type': 'Brand', name: 'Зелёное Царство' } };
+  if (imgs) ldP.image = imgs.slice(0, 3).map(function (im) { return 'img/' + im + '.webp'; });
+  if (priced) ldP.offers = it.formats.length > 1
+    ? { '@type': 'AggregateOffer', priceCurrency: 'RUB', lowPrice: Math.min.apply(null, it.formats.map(function (f) { return f[1]; })), highPrice: Math.max.apply(null, it.formats.map(function (f) { return f[1]; })), offerCount: it.formats.length }
+    : { '@type': 'Offer', priceCurrency: 'RUB', price: it.formats[0][1], availability: 'https://schema.org/InStock' };
+  var fm = priced ? it.formats.map(function (f) { return f[0]; }).join(', ') : '';
+  var desc = it.type + ' «' + (it.short || it.name).replace(/[«»]/g, '') + '» без сахара' + (it.cat === 'hleb' || it.cat === 'smuzi' ? '' : ' и глютена') + (fm ? ': ' + fm : '') + '. ' + it.lead + (it.comp ? ' Состав, КБЖУ и хранение.' : '');
+  if (it.cat === 'smuzi') desc = 'Смузи «' + it.name + '»' + (fm ? ', ' + fm : '') + '. ' + it.lead + (it.comp ? ' Состав и пищевая ценность.' : '');
+  if (it.cat === 'hleb') desc = 'Хлеб «Здоровяк» без дрожжей из пророщенной зелёной гречки: 250 и 450 г. Состав и условия получения.';
+  return page({
+    title: it.name.replace(/[«»]/g, function (m) { return m; }) + ' — ' + (it.cat === 'smuzi' ? 'смузи' : 'без сахара') + ' | Зелёное Царство',
+    desc: desc, body: 'is-stone', main: main,
+    ld: { '@context': 'https://schema.org', '@graph': [ldCrumbs(cl), ldP] }
+  });
+};
+
+/* ---------- карта сайта ---------- */
+var sitemap = function () {
+  var li = function (href, text) { return '<li><a href="' + href + '">' + esc(text) + '</a></li>'; };
+  var catBlock = function (key) {
+    var subs = Object.keys(CATS).filter(function (k) { return CATS[k].parent === key; });
+    var own = P.ITEMS.filter(function (it) { return it.cat === key; });
+    return '<li><a href="' + CATS[key].page + '">' + esc(CATS[key].name) + '</a>' +
+      (own.length || subs.length ? '<ul>' + own.map(function (it) { return li(P.url(it), it.name); }).join('') +
+        subs.map(catBlock).join('') + '</ul>' : '') + '</li>';
+  };
+  var main =
+    '  <main class="ip wrap">\n' +
+    '    ' + crumbs([['Карта сайта', 'sitemap.html']]) + '\n' +
+    '    <h1 class="display ip__title">Карта сайта</h1>\n' +
+    '    <div class="smap">\n' +
+    '      <section><h2>Каталог</h2><ul>' + catBlock('deserty').replace(/^<li>/, '<li>') + li('cake.html', 'Торты на заказ') + catBlock('smuzi') + '</ul></section>\n' +
+    '      <section><h2>Покупателям</h2><ul>' + li('how-to-order.html', 'Как заказать') + li('delivery.html', 'Доставка и оплата') + li('promo.html', 'Акции') + li('bonus.html', 'Бонусная программа') + li('faq.html', 'Вопрос-ответ') + li('cart.html', 'Корзина') + li('favorites.html', 'Избранное') + li('search.html', 'Поиск') + '</ul></section>\n' +
+    '      <section><h2>О компании</h2><ul>' + li('about.html', 'О нас') + '<li><a href="events.html">Новости</a><ul>' + (window.ZC_EVENTS ? ZC_EVENTS.items.map(function (e) { return li(ZC_EVENTS.url(e), e.title.replace(/\u00a0/g, ' ')); }).join('') : '') + '</ul></li>' + li('contacts.html', 'Контакты') + '</ul></section>\n' +
+    '      <section><h2>Документы</h2><ul>' + li('docs.html', 'Документы и реквизиты') + li('offer.html', 'Публичная оферта') + li('policy.html', 'Политика конфиденциальности') + li('cookie.html', 'Политика cookie') + li('consent.html', 'Согласие на обработку персональных данных') + '</ul></section>\n' +
+    '    </div>\n' +
+    '  </main>\n';
+  return page({ title: 'Карта сайта — Зелёное Царство', desc: 'Все разделы, товары и страницы сайта «Зелёного Царства»: каталог десертов и смузи, доставка, документы.', body: 'is-stone', main: main });
+};
+
+document.fonts.load('100px Panama').then(function () {
+  var files = {};
+  Object.keys(CATS).forEach(function (k) { files[CATS[k].page] = listing(k); });
+  P.ITEMS.forEach(function (it) { files[P.url(it)] = product(it); });
+  files['sitemap.html'] = sitemap();
+  document.getElementById('out').textContent = JSON.stringify({ files: files, check: { pirozhnye: round(tw('Пирожные')), deserty: round(tw('Десерты')), rozovyj: round(tw('Розовый бархат')) } });
+});
+</script>
