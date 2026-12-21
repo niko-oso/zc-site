@@ -153,7 +153,7 @@ var tabsFor = function (key) {
   }).join('') + '</nav>';
 };
 var NOTE = {
-  smuzi: 'Смузи готовим на воде, соках и растительном молоке, без добавленного сахара. Состав и пищевая ценность — в карточке каждого напитка.',
+  smuzi: 'Состав и пищевая ценность — в карточке каждого напитка.',
   hleb: 'Хлеб «Здоровяк» содержит глютен (ржаной солод) — в отличие от наших десертов.',
   bento: 'Бенто-торты из каталога имеют заранее определённые вкус, состав и оформление. Для торта с индивидуальным дизайном воспользуйтесь разделом <a href="cake.html">«Торты на заказ»</a>.'
 };
@@ -180,6 +180,7 @@ var listing = function (key) {
     (tabsFor(key) ? '        ' + tabsFor(key) + '\n' : '') +
     TOOLBAR + '\n\n        <hr>\n      </div>\n\n' +
     '      <div class="pgrid">\n        ' + list.map(card).join('\n        ') + '\n      </div>\n\n' +
+    (c.intro ? '      <div class="listing__intro">\n' + c.intro.map(function (p) { return '        <p>' + typo(esc(p)) + '</p>'; }).join('\n') + '\n      </div>\n\n' : '') +
     '      <p class="listing__note">' + typo(NOTE[key] || 'Состав, аллергены, пищевая ценность и условия хранения — в карточке каждого товара.') + '</p>\n' +
     '    </div>\n' +
     '  </main>\n';
@@ -215,8 +216,11 @@ var product = function (it) {
   var priced = P.priced(it), alt = it.type + ' «' + (it.short || it.name).replace(/[«»]/g, '') + '»';
   var imgs = it.imgs && it.imgs.length ? it.imgs : null;
   var gallery = imgs
-    ? '<div class="prod__main"><img src="img/' + imgs[0] + '.webp" alt="' + esc(alt) + '" data-gallery-main></div>\n' +
-      (imgs.length > 1 ? '          <div class="prod__thumbs">\n' + imgs.slice(0, 3).map(function (im, i) {
+    ? '<div class="prod__main"><img src="img/' + imgs[0] + '.webp" alt="' + esc(alt) + '" data-gallery-main>' +
+      (imgs.length > 1 ? '<button class="prod__nav prod__nav--prev" type="button" aria-label="Предыдущее фото" data-gallery-step="-1"></button>' +
+        '<button class="prod__nav prod__nav--next" type="button" aria-label="Следующее фото" data-gallery-step="1"></button>' +
+        '<p class="prod__count" aria-live="polite"><span data-gallery-n>1</span> / ' + imgs.length + '</p>' : '') + '</div>\n' +
+      (imgs.length > 1 ? '          <div class="prod__thumbs' + (imgs.length > 3 ? ' prod__thumbs--many' : '') + '" data-count="' + imgs.length + '">\n' + imgs.map(function (im, i) {
         return '            <button class="prod__thumb" type="button"' + (i ? '' : ' aria-current="true"') + ' data-src="img/' + im + '.webp" aria-label="Фото ' + (i + 1) + '"><img src="img/' + im + '-600.webp" alt="' + esc(it.name) + ' — фото ' + (i + 1) + '" loading="lazy"></button>';
       }).join('\n') + '\n          </div>' : '')
     : '<div class="prod__main prod__main--empty"><img src="assets/img/cat-smuzi.webp" alt="' + esc(alt) + ' — фото скоро"><p class="prod__soon">Фото скоро появится</p></div>';

@@ -1011,3 +1011,46 @@
 @media (min-width: 640px) and (max-width: 1199px) { .cover { height: 560px; } .listing__head, .listing--events .listing__head { height: 560px; } }
 @media (max-width: 639px) { .cover { height: 470px; } .listing__head, .listing--events .listing__head { height: 470px; } }
 .prod__related-all { white-space: pre-wrap; }
+
+/* ==========================================================================
+   21.12 · Галерея товара: все фото заказчика («Название (2)», «(3)»… — тот же вкус другой формы).
+   Миниатюры — горизонтальная лента с прокруткой (следующая выглядывает с края),
+   на главном фото — стрелки, счётчик и свайп.
+   ========================================================================== */
+.prod__thumbs { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
+.prod__thumbs::-webkit-scrollbar { display: none; }
+.prod__thumbs .prod__thumb, .prod__thumbs .prod__thumb:nth-child(3) { display: block; flex: none; scroll-snap-align: start; }
+.prod__nav { position: absolute; top: 50%; z-index: 1; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; background: rgba(255, 250, 244, .86); color: var(--zc-ink); box-shadow: 0 4px 14px rgba(39, 30, 27, .18); transition: background .2s; }
+.prod__nav:hover { background: var(--zc-paper); }
+.prod__nav::before { content: ""; position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; border: solid currentColor; border-width: 0 2px 2px 0; }
+.prod__nav--prev { left: 16px; }
+.prod__nav--next { right: 16px; }
+.prod__nav--prev::before { transform: translate(-30%, -50%) rotate(135deg); }
+.prod__nav--next::before { transform: translate(-70%, -50%) rotate(-45deg); }
+.prod__count { position: absolute; right: 16px; bottom: 16px; z-index: 1; padding: 2px 10px; border-radius: 999px; background: rgba(39, 30, 27, .62); color: var(--zc-paper); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+@media (min-width: 1200px) {
+  .prod__thumbs { display: flex; gap: 12px; }
+  .prod__thumbs .prod__thumb { width: 176px; }
+}
+@media (min-width: 640px) and (max-width: 1199px) {
+  .prod__thumbs { display: flex; gap: 16px; }
+  .prod__thumbs .prod__thumb { width: calc((100% - 32px) / 2.25); }
+  .prod__thumbs[data-count="2"] .prod__thumb { width: calc((100% - 16px) / 2); }
+}
+@media (max-width: 639px) {
+  .prod__thumbs { display: flex; gap: 11px; }
+  .prod__thumbs .prod__thumb { width: calc((100% - 22px) / 3); }
+  .prod__thumbs--many .prod__thumb { width: calc((100% - 33px) / 3.3); }
+  .prod__nav { width: 40px; height: 40px; margin-top: -20px; }
+  .prod__nav--prev { left: 12px; }
+  .prod__nav--next { right: 12px; }
+  .prod__count { right: 12px; bottom: 12px; }
+}
+
+/* Вводный текст раздела (бенто, конфеты, наборы, смузи) — после сетки товаров, тексты заказчика */
+.listing__intro { max-width: 760px; font-size: 18px; line-height: 26px; }
+.listing__intro p + p { margin-top: 16px; }
+.listing__intro + .listing__note { margin-top: 40px; }
+@media (min-width: 1200px) { .listing__intro { margin-top: 120px; } }
+@media (min-width: 640px) and (max-width: 1199px) { .listing__intro { margin-top: 104px; font-size: 16px; line-height: 24px; } .listing__intro + .listing__note { margin-top: 32px; } }
+@media (max-width: 639px) { .listing__intro { margin-top: 96px; font-size: 16px; line-height: 24px; } .listing__intro + .listing__note { margin-top: 32px; } }

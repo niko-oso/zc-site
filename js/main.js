@@ -14,13 +14,34 @@
 
   /* ---------- Карточка: миниатюры галереи ---------- */
   var main = document.querySelector('[data-gallery-main]');
-  document.querySelectorAll('.prod__thumb').forEach(function (t) {
-    t.addEventListener('click', function () {
-      if (main) main.src = t.dataset.src;
-      document.querySelectorAll('.prod__thumb').forEach(function (x) { x.removeAttribute('aria-current'); });
-      t.setAttribute('aria-current', 'true');
-    });
+  var thumbs = [].slice.call(document.querySelectorAll('.prod__thumb'));
+  var galN = document.querySelector('[data-gallery-n]'), galI = 0;
+  var galShow = function (i) {
+    if (!thumbs.length) return;
+    galI = (i + thumbs.length) % thumbs.length;
+    var t = thumbs[galI];
+    if (main) main.src = t.dataset.src;
+    thumbs.forEach(function (x) { x.removeAttribute('aria-current'); });
+    t.setAttribute('aria-current', 'true');
+    if (galN) galN.textContent = galI + 1;
+    /* прокрутить ленту миниатюр к выбранной, не двигая страницу */
+    var strip = t.parentNode;
+    if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+  };
+  thumbs.forEach(function (t, i) { t.addEventListener('click', function () { galShow(i); }); });
+  document.querySelectorAll('[data-gallery-step]').forEach(function (b) {
+    b.addEventListener('click', function () { galShow(galI + +b.dataset.galleryStep); });
   });
+  /* свайп по главному фото */
+  if (main && thumbs.length > 1) {
+    var sx = null;
+    main.parentNode.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    main.parentNode.addEventListener('touchend', function (e) {
+      if (sx == null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) galShow(galI + (dx < 0 ? 1 : -1));
+    });
+  }
 
   /* ---------- Карточка товара: «Добавить к выбору» кладёт товар в корзину ---------- */
   document.querySelectorAll('[data-add-to-cart]').forEach(function (btn) {

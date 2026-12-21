@@ -9,13 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=12152100">
-  <link rel="stylesheet" href="css/base.css?v=12152100">
-  <link rel="stylesheet" href="css/components.css?v=12152100">
-  <link rel="stylesheet" href="css/components-v2.css?v=12152100">
-  <link rel="stylesheet" href="css/pages.css?v=12152100">
-  <link rel="stylesheet" href="css/pages-v2.css?v=12152100">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"index.html"},{"@type":"ListItem","position":2,"name":"Десерты","item":"catalog.html"},{"@type":"ListItem","position":3,"name":"Хлеб без дрожжей","item":"hleb.html"},{"@type":"ListItem","position":4,"name":"Хлеб «Здоровяк»","item":"product-hleb-zdorovyak.html"}]},{"@type":"Product","name":"Хлеб «Здоровяк»","description":"Из пророщенной зелёной гречки — без дрожжей, сахара, яиц и лактозы.","category":"Хлеб без дрожжей","brand":{"@type":"Brand","name":"Зелёное Царство"},"image":["img/hleb-zdorovyak-a.webp","img/hleb-zdorovyak-b.webp"],"offers":{"@type":"AggregateOffer","priceCurrency":"RUB","lowPrice":250,"highPrice":450,"offerCount":2}}]}</script>
+  <link rel="stylesheet" href="css/tokens.css?v=12211600">
+  <link rel="stylesheet" href="css/base.css?v=12211600">
+  <link rel="stylesheet" href="css/components.css?v=12211600">
+  <link rel="stylesheet" href="css/components-v2.css?v=12211600">
+  <link rel="stylesheet" href="css/pages.css?v=12211600">
+  <link rel="stylesheet" href="css/pages-v2.css?v=12211600">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"index.html"},{"@type":"ListItem","position":2,"name":"Десерты","item":"catalog.html"},{"@type":"ListItem","position":3,"name":"Хлеб без дрожжей","item":"hleb.html"},{"@type":"ListItem","position":4,"name":"Хлеб «Здоровяк»","item":"product-hleb-zdorovyak.html"}]},{"@type":"Product","name":"Хлеб «Здоровяк»","description":"Хлеб на основе пророщенной зелёной гречки с выразительным пряным ароматом.","category":"Хлеб без дрожжей","brand":{"@type":"Brand","name":"Зелёное Царство"},"image":["img/hleb-zdorovyak-a.webp"],"offers":{"@type":"AggregateOffer","priceCurrency":"RUB","lowPrice":250,"highPrice":450,"offerCount":2}}]}</script>
 </head>
 <body class="is-stone">
   <!-- Страница собрана tools/build-catalog.html из js/products.js — правки вносить в js/products.js и пересобирать -->
@@ -32,15 +32,12 @@
     <div class="prod">
       <div class="prod__gallery">
           <div class="prod__main"><img src="img/hleb-zdorovyak-a.webp" alt="Хлеб «Здоровяк»" data-gallery-main></div>
-          <div class="prod__thumbs">
-            <button class="prod__thumb" type="button" aria-current="true" data-src="img/hleb-zdorovyak-a.webp" aria-label="Фото 1"><img src="img/hleb-zdorovyak-a-600.webp" alt="Хлеб «Здоровяк» — фото 1" loading="lazy"></button>
-            <button class="prod__thumb" type="button" data-src="img/hleb-zdorovyak-b.webp" aria-label="Фото 2"><img src="img/hleb-zdorovyak-b-600.webp" alt="Хлеб «Здоровяк» — фото 2" loading="lazy"></button>
-          </div>
+
       </div>
 
       <div class="prod__info">
         <h1 class="ttl ttl--gen ttl--2" style="--bw:418;--bh:172.9;--fs:76;--lh:74;--tw:5.44"><span class="ttl__t">Хлеб<br>«Здоровяк»</span></h1>
-        <p class="prod__sub">Из пророщенной зелёной гречки — без дрожжей, сахара, яиц и лактозы.</p>
+        <p class="prod__sub">Хлеб на основе пророщенной зелёной гречки с выразительным пряным ароматом.</p>
         <div class="prod__rule"></div>
         <p class="prod__label">ВЫБЕРИТЕ ФОРМАТ</p>
         <div class="prod__formats" role="radiogroup" aria-label="Формат">
@@ -59,14 +56,26 @@
       <div class="prod__acc">
         <details class="acc" open>
           <summary><h2 class="acc__h">Описание</h2> <span class="acc__sign" aria-hidden="true"></span></summary>
-          <div class="acc__body acc__text">Хлеб из зелёной гречки. Без сахара, дрожжей, яиц, лактозы и муки. Без трансжиров. Без грусти.</div>
-          <div class="acc__body acc__text">Богат клетчаткой, низкокалорийный и очень вкусный — особенно если подогреть в тостере.</div>
+          <div class="acc__body acc__text">«Здоровяк» — хлеб по авторскому рецепту «Зелёного Царства» на основе пророщенной зелёной гречки с выразительным пряным ароматом. Ферментированный ржаной солод придаёт вкусу глубину, а кориандр и тмин добавляют знакомые пряные ноты. В составе нет рафинированного сахара, дрожжей, яиц, лактозы и пшеничной муки.</div>
+          <div class="acc__body acc__text">Попробуйте слегка подогреть хлеб в тостере: снаружи появится аппетитная корочка, а внутри он станет мягче и ароматнее. Доступен в двух форматах — 250 и 450 г. Доставляем по всему Санкт-Петербургу.</div>
           <p class="acc__allergen">Содержит глютен (ржаной солод).</p>
         </details>
         <details class="acc" open>
           <summary><h2 class="acc__h">Состав и аллергены</h2> <span class="acc__sign" aria-hidden="true"></span></summary>
           <p class="acc__body">Пророщенная зелёная гречка, ржаной солод ферментированный, нерафинированное горчичное масло, соль розовая гималайская, сода органическая, лимонный сок, вода питьевая очищенная, специи: кориандр, тмин.</p>
           <p class="acc__allergen">Аллергены: глютен (ржаной солод), горчица.</p>
+        </details>
+        <details class="acc" open>
+          <summary><h2 class="acc__h">Пищевая ценность</h2> <span class="acc__sign" aria-hidden="true"></span></summary>
+          <table class="kbju kbju--1">
+            <thead><tr><th>Показатель</th><th>На 100 г</th></tr></thead>
+            <tbody>
+            <tr><td>Энергия</td><td>146,63 ккал</td></tr>
+            <tr><td>Белки</td><td>4,36 г</td></tr>
+            <tr><td>Жиры</td><td>4,61 г</td></tr>
+            <tr><td>Углеводы</td><td>21,12 г</td></tr>
+            </tbody>
+          </table>
         </details>
         <details class="acc" open>
           <summary><h2 class="acc__h">Срок и условия хранения</h2> <span class="acc__sign" aria-hidden="true"></span></summary>
@@ -82,7 +91,7 @@
 <a href="cake.html">Торты на заказ</a>  ·  <a href="nabory.html">Наборы</a>  ·  <a href="smuzi.html">Смузи</a></p></div><div class="ftr__col"><h3>Покупателям</h3><ul class="hide-m"><li><a href="delivery.html">Доставка и оплата</a></li><li><a href="how-to-order.html">Как заказать</a></li><li><a href="faq.html">Вопрос-ответ</a></li><li><a href="bonus.html">Бонусная программа</a></li></ul><p class="ftr__line only-m"><a href="delivery.html">Доставка и оплата</a>  ·  <a href="how-to-order.html">Как заказать</a>
 <a href="faq.html">Вопрос-ответ</a>  ·  <a href="bonus.html">Бонусная программа</a></p></div><div class="ftr__col"><h3>О компании</h3><ul class="hide-m"><li><a href="about.html">О нас</a></li><li><a href="events.html">Новости</a></li><li><a href="promo.html">Акции</a></li></ul><p class="ftr__line only-m"><a href="about.html">О нас</a>  ·  <a href="events.html">Новости</a>  ·  <a href="promo.html">Акции</a></p></div><div class="ftr__col ftr__col--contacts"><h3><a href="contacts.html">Контакты</a></h3><div class="ftr__reach"><a href="tel:+79893573333">+7 (989) 357-33-33</a><a href="mailto:zelenoetsarstvo@ya.ru">zelenoetsarstvo@ya.ru</a><p class="ftr__msg"><a href="https://t.me/zelenoetsarstvo" target="_blank" rel="noopener">Telegram ↗</a><a href="https://vk.com/zelenoetsarstvo" target="_blank" rel="noopener">VK ↗</a></p><p class="ftr__addr">Самовывоз: ТРК «Гранд Каньон»<span class="ftr__br"> · </span>пр.&nbsp;Энгельса,&nbsp;154 · 1&nbsp;этаж</p><a href="https://eda.yandex.ru/r/zelenoe_carstvo" target="_blank" rel="noopener">Мы в Яндекс Еде  ↗</a><a class="ftr__more" href="contacts.html">Все контакты  ↗</a></div></div></div><div class="ftr__legal"><p class="ftr__org"><span>ООО «Зелёное Царство»</span><span class="ftr__sep"> · </span><span>ИНН 7801675671 · ОГРН 1197847240436</span></p><p class="ftr__docs"><a href="offer.html">Оферта</a><a href="policy.html">Политика конфиденциальности</a><a href="cookie.html">Политика cookie</a><a href="consent.html">Согласие на обработку данных</a><a href="docs.html">Документы и реквизиты</a><a href="sitemap.html">Карта сайта</a></p><p class="ftr__pay">Оплата онлайн через ЮKassa</p><p class="ftr__copy">© 2026 Зелёное Царство</p></div></div></footer>
   <!-- /zc:footer -->
-  <script src="js/layout.js?v=12152100"></script>
-  <script src="js/main.js?v=12152100"></script>
+  <script src="js/layout.js?v=12211600"></script>
+  <script src="js/main.js?v=12211600"></script>
 </body>
 </html>

@@ -564,3 +564,27 @@
 @media (max-width: 639px) { .listing--events .listing__head { height: 470px; } }
 .listing--events .ngrid { margin-top: 40px; }
 @media (min-width: 1200px) { .listing--events .ngrid { margin-top: 56px; } }
+
+/* 21.12 · «О нас» по документу заказчика: секции «заголовок | текст», цитаты основателя и бренд-кондитера */
+.about-p__txt { font-size: 18px; line-height: 26px; max-width: 640px; }
+.about-p__txt p + p { margin-top: 16px; }
+.about-p__quote { margin: 40px 0 0; padding-left: 24px; border-left: 2px solid var(--zc-line-on-stone); max-width: 640px; }
+.about-p__quote blockquote { margin: 0; font-size: 20px; line-height: 28px; }
+.about-p__quote figcaption { margin-top: 16px; font-size: 16px; line-height: 24px; color: rgba(255, 250, 244, .82); }
+.about-p__sec .about-p__motto { max-width: 640px; }
+.about-p .media__body > .ip__h2 + .about-p__txt { margin-top: 30px; }
+@media (min-width: 1200px) {
+  .about-p__sec { display: grid; grid-template-columns: minmax(0, 576px) minmax(0, 575px); column-gap: 95px; align-items: start; }
+  .about-p__sec > .ip__h2 + * { margin-top: 0; }
+  .about-p .media__body > .ip__h2 + .about-p__txt { margin-top: 38px; }
+}
+@media (max-width: 1199px) {
+  .about-p .media__ph { order: 2; }
+  .about-p__sec > .ip__h2 + * { margin-top: 30px; }
+}
+@media (max-width: 639px) {
+  .about-p__txt { font-size: 16px; line-height: 24px; }
+  .about-p__quote { margin-top: 32px; padding-left: 18px; }
+  .about-p__quote blockquote { font-size: 18px; line-height: 26px; }
+  .about-p__sec > .ip__h2 + * { margin-top: 26px; }
+}

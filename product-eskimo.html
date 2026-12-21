@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Эскимо — без сахара | Зелёное Царство</title>
-  <meta name="description" content="Эскимо «Эскимо» без сахара и глютена: Апельсиновое, Манговое, Малиновое, Шоколадное, Лавандовое, Кокосовый пломбир. Мороженое-пирожное на палочке: кокосовая начинка в шоколаде. 50 г. Состав, КБЖУ и хранение.">
+  <meta name="description" content="Эскимо «Эскимо» без сахара и глютена: Апельсиновое, Манговое, Малиновое, Шоколадное, Лавандовое, Кокосовый пломбир. Пирожные-мороженое на палочке в шоколадной глазури собственного приготовления. 50 г. Состав, КБЖУ и хранение.">
   <link rel="preload" href="fonts/Panama-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=12152100">
-  <link rel="stylesheet" href="css/base.css?v=12152100">
-  <link rel="stylesheet" href="css/components.css?v=12152100">
-  <link rel="stylesheet" href="css/components-v2.css?v=12152100">
-  <link rel="stylesheet" href="css/pages.css?v=12152100">
-  <link rel="stylesheet" href="css/pages-v2.css?v=12152100">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"index.html"},{"@type":"ListItem","position":2,"name":"Десерты","item":"catalog.html"},{"@type":"ListItem","position":3,"name":"Пирожные","item":"pirozhnye.html"},{"@type":"ListItem","position":4,"name":"Эскимо","item":"product-eskimo.html"}]},{"@type":"Product","name":"Эскимо","description":"Мороженое-пирожное на палочке: кокосовая начинка в шоколаде. 50 г.","category":"Пирожные","brand":{"@type":"Brand","name":"Зелёное Царство"},"image":["img/eskimo-a.webp","img/eskimo-b.webp","img/eskimo-c.webp"],"offers":{"@type":"AggregateOffer","priceCurrency":"RUB","lowPrice":350,"highPrice":350,"offerCount":6}}]}</script>
+  <link rel="stylesheet" href="css/tokens.css?v=12211600">
+  <link rel="stylesheet" href="css/base.css?v=12211600">
+  <link rel="stylesheet" href="css/components.css?v=12211600">
+  <link rel="stylesheet" href="css/components-v2.css?v=12211600">
+  <link rel="stylesheet" href="css/pages.css?v=12211600">
+  <link rel="stylesheet" href="css/pages-v2.css?v=12211600">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"index.html"},{"@type":"ListItem","position":2,"name":"Десерты","item":"catalog.html"},{"@type":"ListItem","position":3,"name":"Пирожные","item":"pirozhnye.html"},{"@type":"ListItem","position":4,"name":"Эскимо","item":"product-eskimo.html"}]},{"@type":"Product","name":"Эскимо","description":"Пирожные-мороженое на палочке в шоколадной глазури собственного приготовления. 50 г.","category":"Пирожные","brand":{"@type":"Brand","name":"Зелёное Царство"},"image":["img/eskimo-a.webp","img/eskimo-b.webp","img/eskimo-c.webp"],"offers":{"@type":"AggregateOffer","priceCurrency":"RUB","lowPrice":350,"highPrice":350,"offerCount":6}}]}</script>
 </head>
 <body class="is-stone">
   <!-- Страница собрана tools/build-catalog.html из js/products.js — правки вносить в js/products.js и пересобирать -->
@@ -31,17 +31,24 @@
 
     <div class="prod">
       <div class="prod__gallery">
-          <div class="prod__main"><img src="img/eskimo-a.webp" alt="Эскимо «Эскимо»" data-gallery-main></div>
-          <div class="prod__thumbs">
+          <div class="prod__main"><img src="img/eskimo-a.webp" alt="Эскимо «Эскимо»" data-gallery-main><button class="prod__nav prod__nav--prev" type="button" aria-label="Предыдущее фото" data-gallery-step="-1"></button><button class="prod__nav prod__nav--next" type="button" aria-label="Следующее фото" data-gallery-step="1"></button><p class="prod__count" aria-live="polite"><span data-gallery-n>1</span> / 10</p></div>
+          <div class="prod__thumbs prod__thumbs--many" data-count="10">
             <button class="prod__thumb" type="button" aria-current="true" data-src="img/eskimo-a.webp" aria-label="Фото 1"><img src="img/eskimo-a-600.webp" alt="Эскимо — фото 1" loading="lazy"></button>
             <button class="prod__thumb" type="button" data-src="img/eskimo-b.webp" aria-label="Фото 2"><img src="img/eskimo-b-600.webp" alt="Эскимо — фото 2" loading="lazy"></button>
             <button class="prod__thumb" type="button" data-src="img/eskimo-c.webp" aria-label="Фото 3"><img src="img/eskimo-c-600.webp" alt="Эскимо — фото 3" loading="lazy"></button>
+            <button class="prod__thumb" type="button" data-src="img/eskimo-d.webp" aria-label="Фото 4"><img src="img/eskimo-d-600.webp" alt="Эскимо — фото 4" loading="lazy"></button>
+            <button class="prod__thumb" type="button" data-src="img/eskimo.webp" aria-label="Фото 5"><img src="img/eskimo-600.webp" alt="Эскимо — фото 5" loading="lazy"></button>
+            <button class="prod__thumb" type="button" data-src="img/eskimo-2.webp" aria-label="Фото 6"><img src="img/eskimo-2-600.webp" alt="Эскимо — фото 6" loading="lazy"></button>
+            <button class="prod__thumb" type="button" data-src="img/eskimo-3.webp" aria-label="Фото 7"><img src="img/eskimo-3-600.webp" alt="Эскимо — фото 7" loading="lazy"></button>
+            <button class="prod__thumb" type="button" data-src="img/eskimo-4.webp" aria-label="Фото 8"><img src="img/eskimo-4-600.webp" alt="Эскимо — фото 8" loading="lazy"></button>
+            <button class="prod__thumb" type="button" data-src="img/eskimo-5.webp" aria-label="Фото 9"><img src="img/eskimo-5-600.webp" alt="Эскимо — фото 9" loading="lazy"></button>
+            <button class="prod__thumb" type="button" data-src="img/eskimo-6.webp" aria-label="Фото 10"><img src="img/eskimo-6-600.webp" alt="Эскимо — фото 10" loading="lazy"></button>
           </div>
       </div>
 
       <div class="prod__info">
         <h1 class="ttl ttl--gen" style="--bw:249;--bh:87.21;--fs:76;--lh:62.3;--tw:3.22"><span class="ttl__t">Эскимо</span></h1>
-        <p class="prod__sub">Мороженое-пирожное на палочке: кокосовая начинка в шоколаде. 50 г.</p>
+        <p class="prod__sub">Пирожные-мороженое на палочке в шоколадной глазури собственного приготовления. 50 г.</p>
         <div class="prod__rule"></div>
         <p class="prod__label">ВЫБЕРИТЕ ВКУС</p>
         <div class="prod__formats prod__formats--many" role="radiogroup" aria-label="Вкус">
@@ -64,24 +71,24 @@
       <div class="prod__acc">
         <details class="acc" open>
           <summary><h2 class="acc__h">Описание</h2> <span class="acc__sign" aria-hidden="true"></span></summary>
-          <div class="acc__body acc__text">Эскимо «Вкус детства». Топовое мороженое-пирожное в любое время года уверенно держит рейтинг и продолжает покорять сердца и детей, и взрослых! С виду неприступная и красивая крепость из шоколада скрывает многообразные начинки из нежной мякоти кокоса.</div>
-          <div class="acc__body acc__text">Цветной шоколад готовится на основе белого шоколада с добавлением полезных суперфудов: розовый — пудра из сока питахайи, жёлтый — куркумин, голубой — голубая спирулина.</div>
-          <div class="acc__body acc__text">Легко хранить и в морозилке, и в холодильнике. Даже при комнатной температуре до 25 °C кокосовые пломбиры пару часов легко сохраняют форму благодаря чистому составу.</div>
+          <div class="acc__body acc__text">Эскимо «Зелёного Царства» — порционные пирожные-мороженое на палочке под тонким слоем шоколадной глазури собственного приготовления. В основе большинства вкусов — мякоть кокоса, дополненная фруктовыми и ягодными пюре.</div>
+          <div class="acc__body acc__text">Цветной шоколад мы также готовим сами на основе натурального нерафинированного какао-масла из Колумбии: розовый оттенок ему придаёт питахайя, жёлтый — куркумин, голубой — голубая спирулина. На выбор шесть вкусов: кокосовый, шоколадный, манговый, апельсиновый, малиновый и лавандовый. Готовим на собственном производстве в Санкт-Петербурге. Без рафинированного сахара, без глютена, без лактозы.</div>
+          <div class="acc__body acc__text">Благодаря сбалансированной рецептуре и шоколадному покрытию эскимо сохраняют форму без морозильной камеры при температуре до 25 °С в течение нескольких часов. Удобно взять с собой на прогулку, в дорогу или на детский праздник.</div>
         </details>
         <details class="acc" open>
           <summary><h2 class="acc__h">Состав и аллергены</h2> <span class="acc__sign" aria-hidden="true"></span></summary>
-          <p class="acc__body"><b>В белом шоколаде:</b> кокосовый урбеч, сироп топинамбура, вода, какао-масло, сухое кокосовое молоко, инулин цикория, кокосовая стружка, соль розовая гималайская, ваниль, стевия.<br><b>В тёмном шоколаде:</b> кокосовый урбеч, сироп топинамбура, вода, какао тёртое, какао-масло, кокосовая стружка, соль розовая гималайская, ваниль.</p>
+          <p class="acc__body"><b>Эскимо апельсиновое.</b> Без шоколада: пюре из кураги, кокосовый урбеч, сироп топинамбура, сок апельсина, цедра апельсина, соль розовая гималайская. В тёмном шоколаде: пюре из кураги, кокосовый урбеч, сироп топинамбура, какао тёртое, какао-масло, сок апельсина, цедра апельсина, соль розовая гималайская.<br><br><b>Эскимо манговое.</b> Без шоколада: пюре манго, кокосовый урбеч, сироп топинамбура, вода, соль розовая гималайская. В белом шоколаде: пюре манго, кокосовый урбеч, сироп топинамбура, вода, какао-масло, сухое кокосовое молоко, инулин цикория, сублимированный манго, соль розовая гималайская, стевия. В тёмном шоколаде: пюре манго, кокосовый урбеч, сироп топинамбура, вода, какао тёртое, какао-масло, сублимированный манго, соль розовая гималайская.<br><br><b>Эскимо малиновое.</b> Без шоколада: малиновое пюре, кокосовый урбеч, сироп топинамбура, вода, соль розовая гималайская. В белом шоколаде: малиновое пюре, кокосовый урбеч, сироп топинамбура, вода, какао-масло, сухое кокосовое молоко, инулин цикория, сублимированная малина, соль розовая гималайская, стевия. В тёмном шоколаде: малиновое пюре, кокосовый урбеч, сироп топинамбура, вода, какао тёртое, какао-масло, сублимированная малина, соль розовая гималайская.<br><br><b>Эскимо шоколадное.</b> Без шоколада: кокосовое молоко, финики, какао тёртое, соль розовая гималайская. В тёмном шоколаде: кокосовое молоко, финики, какао тёртое, какао-масло, сироп топинамбура, соль розовая гималайская.<br><br><b>Эскимо лавандовое.</b> Без шоколада: кокосовый урбеч, сироп топинамбура, вода, голубая матча, розовая матча, соль розовая гималайская, пищевое эфирное масло лаванды. В белом шоколаде: кокосовый урбеч, сироп топинамбура, вода, какао-масло, сухое кокосовое молоко, инулин цикория, цветы лаванды, голубая матча, розовая матча, соль розовая гималайская, пищевое эфирное масло лаванды. В тёмном шоколаде: кокосовый урбеч, сироп топинамбура, вода, какао тёртое, какао-масло, цветы лаванды, голубая матча, розовая матча, соль розовая гималайская, пищевое эфирное масло лаванды.<br><br><b>Эскимо кокосовый пломбир.</b> Без шоколада: кокосовый урбеч, сироп топинамбура, вода, соль розовая гималайская, ваниль. В белом шоколаде: кокосовый урбеч, сироп топинамбура, вода, какао-масло, сухое кокосовое молоко, инулин цикория, кокосовая стружка, соль розовая гималайская, ваниль, стевия. В тёмном шоколаде: кокосовый урбеч, сироп топинамбура, вода, какао тёртое, какао-масло, кокосовая стружка, соль розовая гималайская, ваниль.</p>
           <p class="acc__allergen">Аллергены: кокос.</p>
         </details>
         <details class="acc" open>
           <summary><h2 class="acc__h">Пищевая ценность</h2> <span class="acc__sign" aria-hidden="true"></span></summary>
           <table class="kbju kbju--2">
-            <thead><tr><th>Показатель</th><th>В белом шоколаде, 50 г</th><th>В тёмном шоколаде, 50 г</th></tr></thead>
+            <thead><tr><th>Показатель</th><th>Апельсиновое и шоколадное, 50 г</th><th>Манговое, малиновое, лавандовое, кокосовый пломбир, 50 г</th></tr></thead>
             <tbody>
-            <tr><td>Энергия</td><td>208 ккал</td><td>200 ккал</td></tr>
-            <tr><td>Белки</td><td>2,2 г</td><td>2,9 г</td></tr>
-            <tr><td>Жиры</td><td>18,1 г</td><td>17,03 г</td></tr>
-            <tr><td>Углеводы</td><td>10,7 г</td><td>11,3 г</td></tr>
+            <tr><td>Энергия</td><td>200 ккал</td><td>208 ккал</td></tr>
+            <tr><td>Белки</td><td>2,9 г</td><td>2,2 г</td></tr>
+            <tr><td>Жиры</td><td>17,03 г</td><td>18,1 г</td></tr>
+            <tr><td>Углеводы</td><td>11 г</td><td>10,7 г</td></tr>
             </tbody>
           </table>
         </details>
@@ -129,7 +136,7 @@
 <a href="cake.html">Торты на заказ</a>  ·  <a href="nabory.html">Наборы</a>  ·  <a href="smuzi.html">Смузи</a></p></div><div class="ftr__col"><h3>Покупателям</h3><ul class="hide-m"><li><a href="delivery.html">Доставка и оплата</a></li><li><a href="how-to-order.html">Как заказать</a></li><li><a href="faq.html">Вопрос-ответ</a></li><li><a href="bonus.html">Бонусная программа</a></li></ul><p class="ftr__line only-m"><a href="delivery.html">Доставка и оплата</a>  ·  <a href="how-to-order.html">Как заказать</a>
 <a href="faq.html">Вопрос-ответ</a>  ·  <a href="bonus.html">Бонусная программа</a></p></div><div class="ftr__col"><h3>О компании</h3><ul class="hide-m"><li><a href="about.html">О нас</a></li><li><a href="events.html">Новости</a></li><li><a href="promo.html">Акции</a></li></ul><p class="ftr__line only-m"><a href="about.html">О нас</a>  ·  <a href="events.html">Новости</a>  ·  <a href="promo.html">Акции</a></p></div><div class="ftr__col ftr__col--contacts"><h3><a href="contacts.html">Контакты</a></h3><div class="ftr__reach"><a href="tel:+79893573333">+7 (989) 357-33-33</a><a href="mailto:zelenoetsarstvo@ya.ru">zelenoetsarstvo@ya.ru</a><p class="ftr__msg"><a href="https://t.me/zelenoetsarstvo" target="_blank" rel="noopener">Telegram ↗</a><a href="https://vk.com/zelenoetsarstvo" target="_blank" rel="noopener">VK ↗</a></p><p class="ftr__addr">Самовывоз: ТРК «Гранд Каньон»<span class="ftr__br"> · </span>пр.&nbsp;Энгельса,&nbsp;154 · 1&nbsp;этаж</p><a href="https://eda.yandex.ru/r/zelenoe_carstvo" target="_blank" rel="noopener">Мы в Яндекс Еде  ↗</a><a class="ftr__more" href="contacts.html">Все контакты  ↗</a></div></div></div><div class="ftr__legal"><p class="ftr__org"><span>ООО «Зелёное Царство»</span><span class="ftr__sep"> · </span><span>ИНН 7801675671 · ОГРН 1197847240436</span></p><p class="ftr__docs"><a href="offer.html">Оферта</a><a href="policy.html">Политика конфиденциальности</a><a href="cookie.html">Политика cookie</a><a href="consent.html">Согласие на обработку данных</a><a href="docs.html">Документы и реквизиты</a><a href="sitemap.html">Карта сайта</a></p><p class="ftr__pay">Оплата онлайн через ЮKassa</p><p class="ftr__copy">© 2026 Зелёное Царство</p></div></div></footer>
   <!-- /zc:footer -->
-  <script src="js/layout.js?v=12152100"></script>
-  <script src="js/main.js?v=12152100"></script>
+  <script src="js/layout.js?v=12211600"></script>
+  <script src="js/main.js?v=12211600"></script>
 </body>
 </html>
