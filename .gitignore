@@ -8,3 +8,6 @@ assets/img/*.jpg
 # шрифты: на сайте используется только Panama-Regular.ttf
 fonts/*
 !fonts/Panama-Regular.ttf
+
+# Tilda copy lives in its own repo niko-oso/zc-tilda
+/версия для тильды/
