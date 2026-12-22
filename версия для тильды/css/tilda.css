@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Адаптация под стандартные блоки Тильды (версия для тильды)
+   Подключается последним. Сетка = tilda-grid-3.0:
+   ≥1200: контейнер 1200, колонка 60 + поля 20 → контент 1160 (t-col_12)
+   960–1199: контейнер 960, поля 10 → контент 940
+   640–959: контейнер 640, колонки в один столбец, поля 20 → контент 600
+   ≤639: 100%, поля 20
+   Ширины текстов — по колонкам: t-col_6 = 560, t-col_8 = 760, t-col_10 = 960.
+   ========================================================================== */
+:root { --zc-frame: 1200px; --zc-gutter: 20px; }
+@media (min-width: 960px) and (max-width: 1199px) { :root { --zc-frame: 960px; --zc-gutter: 10px; } }
+@media (min-width: 640px) and (max-width: 959px) { :root { --zc-frame: 640px; --zc-gutter: 20px; } }
+@media (max-width: 639px) { :root { --zc-frame: 100%; --zc-gutter: 20px; } }
+
+/* ---------- Шапка = Zero Block (свои брейкпоинты артборда) ----------
+   Десктопная шапка — от 1200, на 960–1199 — компактная (бургер), как раньше на планшете.
+   Классы видимости в шапке переименованы в hdr-only-* (не зависят от сетки контента). */
+@media (min-width: 1200px) { .hdr-only-t, .hdr-hide-d { display: none !important; } }
+@media (min-width: 640px) and (max-width: 1199px) { .hdr-only-d, .hdr-hide-t { display: none !important; } }
+@media (max-width: 639px) { .hdr-only-d, .hdr-only-t { display: none !important; } }
+@media (min-width: 960px) and (max-width: 1199px) { :root { --zc-header-h: 110px; } }
+
+/* Шапка выровнена по краю контента сетки (как Zero Block с привязкой к контейнеру 1200) */
+@media (min-width: 1200px) {
+  .hdr .hdr__in, .hdr .hdr__top-in { max-width: 1160px; }
+  .hdr .hdr__top-in { padding-left: 0; padding-right: 0; }
+  .hdr .hdr__in .hdr__logo { left: 0; }
+  .hdr .hdr__in .hdr__row { left: 264px; right: 0; }
+}
+@media (min-width: 960px) and (max-width: 1199px) { .hdr .hdr__in, .hdr .hdr__top-in { max-width: 996px; } }
+@media (min-width: 640px) and (max-width: 959px) { .hdr .hdr__in, .hdr .hdr__top-in { max-width: 656px; } }
+
+/* Обложки (CR): текст стоит ровно по краю колонки, без оптических сдвигов */
+.hero__in > *, .hero .ttl { margin-left: 0 !important; }
+
+/* ---------- Магазин: карточки товаров (ST-блок каталога) ----------
+   Порядок как в карточке Тильды: фото → название → описание → цена.
+   Сетка: 4 в ряд = t-col_3 (260, зазор 40); на 960–1199 — 220 / 20; 640–959 — 2 в ряд; мобильные — 2 в ряд. */
+.pcard__type { display: none; }
+.pcard__name { margin-top: 16px; }
+.pcard__descr { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--zc-muted); }
+.pcard__price { margin-top: 8px; font-size: 16px; line-height: 24px; font-weight: 500; white-space: normal; }
+@media (min-width: 1200px) { .pgrid { grid-template-columns: repeat(4, 260px); column-gap: 40px; row-gap: 60px; } }
+@media (min-width: 960px) and (max-width: 1199px) { .pgrid { grid-template-columns: repeat(4, 220px); column-gap: 20px; row-gap: 45px; } }
+@media (min-width: 640px) and (max-width: 959px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 45px; } }
+@media (max-width: 639px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 30px; } }
+
+/* ---------- Страница товара (страница товара каталога Тильды) ----------
+   Галерея t-col_6 + информация t-col_6; на ≤959 — в один столбец, как в Тильде. */
+@media (min-width: 1200px) { .prod { grid-template-columns: 560px 560px; column-gap: 40px; } .prod__thumbs { column-gap: 10px; } }
+@media (min-width: 960px) and (max-width: 1199px) { .prod { grid-template-columns: 460px 460px; column-gap: 20px; } }
+@media (max-width: 959px) {
+  .prod { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gal" "info" "acc"; column-gap: 0; }
+  .prod__gallery { max-width: 600px; }
+}
+.kbju-t + .kbju-t { margin-top: 16px; }
+.prod__acc .kbju-t { padding-top: 8px; font-size: 16px; line-height: 24px; }
+.prod__acc .kbju-t b { font-weight: 500; }
+@media (max-width: 959px) {
+  .prod__info { max-width: none; width: 100%; margin-top: 45px; }
+  .prod__info > :not(.ttl) { margin-left: 0; width: 100%; }
+  .prod__info .ttl { margin-left: 0; }
+}
+@media (min-width: 640px) and (max-width: 959px) {
+  .prod__thumbs .prod__thumb { flex: 0 0 176px; width: 176px; }
+  .prod__info .btn { width: 262px; }
+}
+/* Варианты товара — кнопки в строку по ширине текста (как опции товара в Тильде) */
+@media (max-width: 959px) {
+  .prod__formats, .prod__formats--many { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+  .prod__formats .format { width: auto; flex: 0 0 auto; margin: 0; }
+}
+
+/* ---------- Обложка раздела (CR: фон + надзаголовок + заголовок + описание) ----------
+   Текстовая группа обложки едина: крошки — надзаголовок прямо над заголовком, всё прижато к низу. */
+.listing__head { display: flex; flex-direction: column; justify-content: flex-end; }
+.listing__head > * { position: static !important; top: auto !important; left: auto !important; }
+.listing__head .crumbs { margin-bottom: 30px; }
+.listing__head .listing__desc { margin-top: 30px; }
+@media (min-width: 960px) { .listing__head { padding-bottom: 75px; } .listing__head .listing__desc { width: 660px; } }
+@media (min-width: 640px) and (max-width: 959px) { .listing__head { padding-bottom: 60px; } .listing__head .listing__desc { width: 100%; } }
+@media (max-width: 639px) { .listing__head { padding-bottom: 45px; } .listing__head .listing__desc { width: 100%; } .listing__head .crumbs { margin-bottom: 20px; } .listing__head .listing__desc { margin-top: 20px; } }
+
+/* ---------- Главная: плитки-карточки (TE605: фон-фото, заголовок и ссылка внизу) ----------
+   2 в ряд = t-col_6 (560, зазор 40); на ≤959 — по одной. */
+@media (min-width: 1200px) { .tiles { grid-template-columns: 560px 560px; column-gap: 40px; } }
+@media (min-width: 960px) and (max-width: 1199px) { .tiles { grid-template-columns: 460px 460px; column-gap: 20px; } }
+@media (min-width: 640px) and (max-width: 959px) { .tiles { grid-template-columns: 1fr; row-gap: 40px; } }
+.tile__body { position: absolute; left: 30px; right: 30px; bottom: 30px; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; color: var(--zc-paper); }
+.tile__title { font-family: var(--zc-font-display); font-weight: 400; font-size: 64px; line-height: 1; }
+.tile__body .tile__more { position: static; margin-top: 20px; font-size: 16px; line-height: 24px; font-weight: 500; }
+@media (min-width: 960px) and (max-width: 1199px) { .tile__title { font-size: 56px; } }
+@media (max-width: 639px) { .tile__body { left: 20px; right: 20px; bottom: 20px; } .tile__title { font-size: 40px; } .tile__body .tile__more { margin-top: 12px; font-size: 14px; } }
+
+/* ---------- Главная: «Десерты» (заголовок t-col_6 + текст t-col_6), карточки разделов (3 × t-col_4), отзывы (2 × t-col_6) ---------- */
+@media (min-width: 1200px) {
+  .dz .dz__head .dz__lead { left: 600px; right: auto; width: 560px; }
+  .dz__cards { grid-template-columns: repeat(3, 360px); column-gap: 40px; }
+  .reviews__grid { grid-template-columns: 560px 560px; gap: 40px; }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .dz .dz__head .dz__lead { left: 480px; right: auto; width: 460px; }
+  .dz__cards { grid-template-columns: repeat(3, 300px); column-gap: 20px; }
+  .reviews__grid { grid-template-columns: 460px 460px; gap: 20px; }
+}
+@media (min-width: 640px) and (max-width: 959px) { .reviews__grid { gap: 20px; } }
+
+/* ---------- Блоки «фото + текст» и «заголовок | текст» (О нас, Торты, Акции): 2 × t-col_6 ---------- */
+@media (min-width: 1200px) {
+  .media, .about-p__sec { grid-template-columns: 560px 560px !important; column-gap: 40px !important; }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .media, .about-p__sec { grid-template-columns: 460px 460px !important; column-gap: 20px !important; }
+}
+
+/* ---------- Подвал (FT: колонки ссылок + юридическая строка) по сетке ---------- */
+.ftr .ftr__in { padding-left: var(--zc-gutter); padding-right: var(--zc-gutter); }
+.ftr .ftr__legal { left: auto; right: auto; }
+@media (min-width: 1200px) { .ftr .ftr__cols { display: grid; grid-template-columns: repeat(4, 260px); column-gap: 40px; gap: 0 40px; } }
+@media (min-width: 960px) and (max-width: 1199px) { .ftr .ftr__cols { display: grid; grid-template-columns: repeat(4, 220px); gap: 0 20px; } }
+@media (min-width: 640px) and (max-width: 959px) { .ftr .ftr__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px; } }
+
+/* Без оптических сдвигов на несколько пикселей — в стандартных блоках текст стоит ровно по колонке */
+.ttl, .ip__intro, .ip__title, .listing__desc, .prod__info > * { margin-left: 0 !important; }
+
+/* Корзина (ST100-окно): колонки 7 + 5 сетки Тильды */
+@media (min-width: 1200px) { .cart__grid { grid-template-columns: 660px 460px; column-gap: 40px; } }
+@media (min-width: 960px) and (max-width: 1199px) { .cart__grid { grid-template-columns: 540px 380px; column-gap: 20px; } }
+
+/* Конструктор торта (форма Тильды): ширина колонки 10, плитки вкусов с шагом сетки */
+@media (min-width: 1200px) { .cstep-form, .cake .ip__body { max-width: 960px; } .flav { gap: 20px; } }
+@media (min-width: 960px) and (max-width: 1199px) { .cstep-form { max-width: 780px; } .flav { gap: 20px; } }
+@media (max-width: 959px) { .flav { gap: 20px; } }
+
+/* Лента новостей/событий (FD-фид): 3 × col_4 */
+@media (min-width: 1200px) { .ngrid { grid-template-columns: repeat(3, 360px); column-gap: 40px; row-gap: 60px; } }
+@media (min-width: 960px) and (max-width: 1199px) { .ngrid { grid-template-columns: repeat(3, 300px); column-gap: 20px; row-gap: 45px; } }
+@media (min-width: 640px) and (max-width: 959px) { .ngrid { column-gap: 20px; row-gap: 45px; } }
+
+/* Карточки инфо-страниц (TE/TL-блоки): 2 × col_6 и 3 × col_4 */
+@media (min-width: 1200px) {
+  .grid-2, .cnt__cards { grid-template-columns: 560px 560px; gap: 40px; }
+  .grid-3 { grid-template-columns: repeat(3, 360px); gap: 40px; }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .grid-2, .cnt__cards { grid-template-columns: 460px 460px; gap: 20px; }
+  .grid-3 { grid-template-columns: repeat(3, 300px); gap: 20px; }
+}
