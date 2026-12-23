@@ -150,7 +150,7 @@
     },
     {
       id: 'smetannik-ananas', cat: 'pirozhnye', type: 'Пирожное', name: 'Сметанник с ананасом', taste: 'citrus',
-      formats: [['60 г', 300], ['95 г', 420]],
+      formats: [['60 г', 300], ['90 г', 420]],
       imgs: ['smetannik-ananas-a'],
       lead: 'Светлый и шоколадный бисквит, ванильный крем, ананас и грецкий орех.',
       desc: [

@@ -11,3 +11,4 @@ fonts/*
 
 # Tilda copy lives in its own repo niko-oso/zc-tilda
 /версия для тильды/
+*.zip
