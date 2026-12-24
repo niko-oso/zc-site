@@ -1054,3 +1054,7 @@
 @media (min-width: 1200px) { .listing__intro { margin-top: 120px; } }
 @media (min-width: 640px) and (max-width: 1199px) { .listing__intro { margin-top: 104px; font-size: 16px; line-height: 24px; } .listing__intro + .listing__note { margin-top: 32px; } }
 @media (max-width: 639px) { .listing__intro { margin-top: 96px; font-size: 16px; line-height: 24px; } .listing__intro + .listing__note { margin-top: 32px; } }
+/* до 374 px варианты товара в одну колонку: длинные подписи («✓  Манговое · 350 ₽») не помещаются в половину ширины */
+@media (max-width: 374px) { .prod__formats { grid-template-columns: minmax(0, 1fr); } }
+/* строка скидки в итоге корзины скрыта, пока скидки нет */
+.sum__rows div[hidden] { display: none; }

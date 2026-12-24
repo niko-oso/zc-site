@@ -57,7 +57,7 @@
     }).join('');
   }
   /* разделы — по таблице заказчика «Шапка сайта» (12.2026) */
-  var desserts = [['Пирожные', 'pirozhnye.html'], ['Бенто-торты', 'bento.html'], ['Торты на заказ', 'cake.html'], ['Конфеты и трюфели', 'konfety.html'], ['Наборы конфет', 'nabory.html'], ['Хлеб без дрожжей', 'hleb.html']];
+  var desserts = [['Пирожные', 'pirozhnye.html'], ['Бенто-торты', 'bento.html'], ['Торты на заказ', 'cake.html'], ['Конфеты и трюфели', 'konfety.html'], ['Хлеб без дрожжей', 'hleb.html']];
   var drinks = [['Все смузи', 'smuzi.html']];
   var other = [['Новости', 'events.html'], ['Как заказать', 'how-to-order.html'], ['О нас', 'about.html'], ['Акции', 'promo.html'], ['Контакты', 'contacts.html']];
 
@@ -118,9 +118,9 @@
       '<div class="ftr__cols">' +
         '<div class="ftr__col"><h3><a href="catalog.html">Каталог</a></h3>' +
           '<ul class="hide-m"><li><a href="pirozhnye.html">Пирожные</a></li><li><a href="konfety.html">Конфеты и трюфели</a></li>' +
-          '<li><a href="bento.html">Бенто-торты</a></li><li><a href="cake.html">Торты на заказ</a></li><li><a href="nabory.html">Наборы конфет</a></li><li><a href="smuzi.html">Смузи</a></li></ul>' +
+          '<li><a href="bento.html">Бенто-торты</a></li><li><a href="cake.html">Торты на заказ</a></li><li><a href="smuzi.html">Смузи</a></li></ul>' +
           '<p class="ftr__line only-m"><a href="pirozhnye.html">Пирожные</a>  ·  <a href="konfety.html">Конфеты</a>  ·  <a href="bento.html">Бенто-торты</a>\n' +
-          '<a href="cake.html">Торты на заказ</a>  ·  <a href="nabory.html">Наборы</a>  ·  <a href="smuzi.html">Смузи</a></p></div>' +
+          '<a href="cake.html">Торты на заказ</a>  ·  <a href="smuzi.html">Смузи</a></p></div>' +
         '<div class="ftr__col"><h3>Покупателям</h3>' +
           '<ul class="hide-m"><li><a href="delivery.html">Доставка и оплата</a></li><li><a href="how-to-order.html">Как заказать</a></li>' +
           '<li><a href="faq.html">Вопрос-ответ</a></li><li><a href="bonus.html">Бонусная программа</a></li></ul>' +
@@ -134,7 +134,7 @@
         '<div class="ftr__col ftr__col--contacts"><h3><a href="contacts.html">Контакты</a></h3>' +
           '<div class="ftr__reach">' +
             '<a href="' + TEL + '">' + PHONE + '</a>' +
-            '<a href="mailto:zelenoetsarstvo@ya.ru">zelenoetsarstvo@ya.ru</a>' +
+            '<a href="mailto:zelenoetsarstvo@yandex.ru">zelenoetsarstvo@yandex.ru</a>' +
             '<p class="ftr__msg"><a href="' + TG + '"' + ext + '>Telegram ↗</a><a href="' + VK + '"' + ext + '>VK ↗</a></p>' +
             '<p class="ftr__addr">Самовывоз: ТРК «Гранд Каньон»<span class="ftr__br"> · </span>пр.&nbsp;Энгельса,&nbsp;154 · 1&nbsp;этаж</p>' +
             '<a href="https://eda.yandex.ru/r/zelenoe_carstvo"' + ext + '>Мы в Яндекс Еде  ↗</a>' +

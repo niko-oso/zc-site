@@ -25,8 +25,13 @@
   /* ---------- Корзина: хранится в браузере (localStorage «zc-cart»), общая для всех страниц ----------
      Позиция: { id, name, type, fmt, price, img, href, qty }. Счётчик в шапке = сумма qty. */
   var CART = 'zc-cart';
+  /* товары, снятые с сайта (24.12: наборы, «Энергия матчи», бенто-сметанники), и позиции без цены из корзины убираются */
+  var GONE = /product-(nabor-\d+|energiya-matchi|bento-smetannik-ananas|bento-smetannik-vishnya)\.html/;
   function cartGet() {
-    try { var a = JSON.parse(localStorage.getItem(CART) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    try {
+      var a = JSON.parse(localStorage.getItem(CART) || '[]');
+      return Array.isArray(a) ? a.filter(function (i) { return i && i.name && +i.price > 0 && !GONE.test(i.href || ''); }) : [];
+    } catch (e) { return []; }
   }
   function cartCount() { return cartGet().reduce(function (n, i) { return n + (+i.qty || 0); }, 0); }
   function plural(n, a) { var x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a[0] : x >= 2 && x <= 4 && (y < 10 || y >= 20) ? a[1] : a[2]; }
