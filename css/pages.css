@@ -1058,3 +1058,8 @@
 @media (max-width: 374px) { .prod__formats { grid-template-columns: minmax(0, 1fr); } }
 /* строка скидки в итоге корзины скрыта, пока скидки нет */
 .sum__rows div[hidden] { display: none; }
+/* виджет отзывов SmartWidgets (Яндекс Карты) вместо карточек-заглушек */
+.reviews__widget { margin-top: 40px; min-height: 200px; }
+@media (max-width: 639px) { .reviews__widget { margin-top: 32px; } }
+/* виджет по ширине колонки контента: у него своя обёртка 1200 px по центру */
+.reviews__widget .sw-app-body { width: auto !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }

@@ -93,23 +93,15 @@
       <a class="link-arrow" href="about.html">Узнать о нас  ↗</a>
     </section>
 
-    <!-- Отзывы покупателей. TODO: подставить подтверждённые отзывы (текст, имя, дата, товар, источник) -->
+    <!-- Отзывы покупателей: виджет отзывов с Яндекс Карт (SmartWidgets, 25.12) -->
     <section class="reviews" id="reviews">
       <div class="wrap">
         <div class="reviews__in">
           <p class="reviews__label">ЗЕЛЁНОЕ ЦАРСТВО  /  ОБРАТНАЯ СВЯЗЬ</p>
           <h2 class="ttl ttl--otzyvy"><span class="ttl__t">Отзывы</span></h2>
-          <div class="reviews__grid">
-            <article class="review">
-              <p class="review__num">01  /  ОТЗЫВ</p>
-              <p class="review__text">Место для подтверждённого отзыва</p>
-              <p class="review__meta">Имя · Дата · Товар · Источник</p>
-            </article>
-            <article class="review">
-              <p class="review__num">02  /  ОТЗЫВ</p>
-              <p class="review__text">Место для подтверждённого отзыва</p>
-              <p class="review__meta">Имя · Дата · Товар · Источник</p>
-            </article>
+          <div class="reviews__widget">
+            <div class="sw-app" data-app="c48672d78778bc3902d646386c102589" data-sw-type="review_yandex_map"></div>
+            <script src="https://res.smartwidgets.ru/app.js" async></script>
           </div>
         </div>
       </div>
