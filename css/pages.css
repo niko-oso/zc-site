@@ -466,7 +466,6 @@
 
 /* ---- Главная / Отзывы покупателей (макет 12.11) ---- */
 .reviews { background: var(--zc-soft); color: var(--zc-ink); }
-.reviews__in { border-top: 1px solid var(--zc-line-2); }
 .reviews__label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--zc-olive); white-space: pre; }
 .reviews__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .review { display: flex; flex-direction: column; background: var(--zc-paper); }
@@ -1063,3 +1062,11 @@
 @media (max-width: 639px) { .reviews__widget { margin-top: 32px; } }
 /* виджет по ширине колонки контента: у него своя обёртка 1200 px по центру */
 .reviews__widget .sw-app-body { width: auto !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+/* виджет отзывов: под стиль сайта (шрифт Onest, кнопки как .btn, карточки без теней) */
+.reviews__widget .sw-app, .reviews__widget .sw-app * { font-family: var(--zc-font) !important; }
+.reviews__widget .sw-app .sw-review-item, .reviews__widget .sw-app .sw-shadow-type1 { -webkit-box-shadow: none !important; box-shadow: none !important; }
+.reviews__widget .sw-reviews-btn-form { display: inline-flex !important; align-items: center; justify-content: center; height: var(--zc-btn-h) !important; padding: 12px 22px !important; border-radius: var(--zc-btn-radius) !important; box-shadow: none !important; font-size: 16px !important; font-weight: 500 !important; line-height: normal !important; text-decoration: none !important; cursor: pointer; border: 0 !important; background: var(--zc-olive) !important; color: var(--zc-white) !important; transition: filter .2s ease, transform .2s ease; }
+.reviews__widget .sw-reviews-btn-form:hover { filter: brightness(1.12); }
+.reviews__widget .sw-reviews-btn-form:active { transform: translateY(1px); }
+/* подпись сервиса под «Еще»: у ссылки стили с !important прямо в разметке, поэтому обрезаем её контейнер */
+.reviews__widget .sw-app .sw-review-list { padding-left: 0 !important; padding-right: 0 !important; }
