@@ -288,7 +288,9 @@ var product = function (it) {
     ? { '@type': 'AggregateOffer', priceCurrency: 'RUB', lowPrice: Math.min.apply(null, it.formats.map(function (f) { return f[1]; })), highPrice: Math.max.apply(null, it.formats.map(function (f) { return f[1]; })), offerCount: it.formats.length }
     : { '@type': 'Offer', priceCurrency: 'RUB', price: it.formats[0][1], availability: 'https://schema.org/InStock' };
   var fm = priced ? it.formats.map(function (f) { return f[0]; }).join(', ') : '';
-  var desc = it.type + ' «' + (it.short || it.name).replace(/[«»]/g, '') + '» без сахара' + (it.cat === 'hleb' || it.cat === 'smuzi' ? '' : ' и глютена') + (fm ? ': ' + fm : '') + '. ' + it.lead + (it.comp ? ' Состав, КБЖУ и хранение.' : '');
+  /* Тип — только если его ещё нет в названии: «Миндальный мусс с манго», а не «Мусс «Миндальный мусс с манго»» */
+  var nm = it.short || it.name;
+  var desc = (nm.toLowerCase().indexOf(it.type.toLowerCase()) >= 0 ? nm : it.type + ' «' + nm.replace(/[«»]/g, '') + '»') + ' без сахара' + (it.cat === 'hleb' || it.cat === 'smuzi' ? '' : ' и глютена') + (fm ? ': ' + fm : '') + '. ' + it.lead + (it.comp ? ' Состав, КБЖУ и хранение.' : '');
   if (it.cat === 'smuzi') desc = 'Смузи «' + it.name + '»' + (fm ? ', ' + fm : '') + '. ' + it.lead + (it.comp ? ' Состав и пищевая ценность.' : '');
   if (it.cat === 'hleb') desc = 'Хлеб «Здоровяк» без дрожжей из пророщенной зелёной гречки: 250 и 450 г. Состав и условия получения.';
   return page({
